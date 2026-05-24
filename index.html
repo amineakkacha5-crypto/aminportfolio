@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohammed Amin Akkacha - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <meta name="description"
+        content="Portfolio of Mohammed Amin Akkacha. A showcase of projects, skills, and experience.">
+</head>
+
+<body>
+
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <nav class="navbar glass-effect">
+        <a href="#home" class="logo" style="text-decoration: none;">MAA</a>
+        <div class="menu-icon" id="menu-icon">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li>
+                <button id="theme-toggle" class="theme-btn" aria-label="Toggle Dark/Light Mode">
+                    <i class="fas fa-sun"></i>
+                </button>
+            </li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="home" class="hero">
+            <h2 class="subtitle fade-in"><span class="typing-text"></span><span class="typing-cursor">|</span></h2>
+            <h1 class="title fade-in delay-1">Hi, I'm <br /><span class="highlight">Mohammed Amin Akkacha</span></h1>
+            <p class="description fade-in delay-2">A first-year student focused on building a strong foundation in core
+                programming and database management. Passionate about solving problems through code.</p>
+            <div class="action-buttons fade-in delay-3">
+                <a href="resume.html" target="_blank" class="btn primary glow">Download Resume</a>
+                <a href="#contact" class="btn secondary">Contact Me</a>
+            </div>
+        </section>
+
+        <section id="about" class="about section-padding hidden">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content glass-card">
+                <p>I am a dedicated Software Engineering student in my first year, with a strong focus on building a
+                    robust foundation in core programming and database management. My journey into tech is fueled by a
+                    deep passion for problem-solving and an eagerness to turn complex challenges into efficient, elegant
+                    solutions. Currently, I am actively honing my skills across the stack—from crafting responsive,
+                    intuitive front-end designs, to developing solid back-end logic. I am constantly learning, exploring
+                    new technologies, and looking for exciting opportunities to grow and apply my knowledge to
+                    real-world projects.</p>
+                <div class="skills-visual">
+                    <div class="skill-bar">
+                        <span class="skill-name"><i class="fab fa-java" style="color: var(--accent);"></i> Java
+                            (Core)</span>
+                        <div class="bar-bg">
+                            <div class="bar-fill" data-width="85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <span class="skill-name"><i class="fab fa-html5" style="color: #e34f26;"></i> HTML5 &
+                            CSS3</span>
+                        <div class="bar-bg">
+                            <div class="bar-fill" data-width="90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <span class="skill-name"><i class="fab fa-js" style="color: #f7df1e;"></i> JavaScript</span>
+                        <div class="bar-bg">
+                            <div class="bar-fill" data-width="70%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <span class="skill-name"><i class="fas fa-database" style="color: #336791;"></i> SQL /
+                            Databases</span>
+                        <div class="bar-bg">
+                            <div class="bar-fill" data-width="80%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <section id="education" class="education section-padding hidden">
+            <h2 class="section-title">Education & Timeline</h2>
+            <div class="timeline-container">
+                <div class="timeline-item glass-card">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>First-Year Software Engineering Student</h3>
+                        <span class="timeline-date">Present</span>
+                        <p>Currently focusing on programming fundamentals, software architecture, and practical
+                            application development. Building a robust foundation in Java, web technologies, and
+                            database management.</p>
+                    </div>
+                </div>
+                <div class="timeline-item glass-card">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Foundation Year in Computing</h3>
+                        <span class="timeline-date">Past</span>
+                        <p>Finished my foundation year at the University of Brighton International College, gaining
+                            essential skills and preparing for the Software Engineering degree.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="projects section-padding hidden">
+            <h2 class="section-title">My Projects</h2>
+            <div class="project-grid">
+                <div class="project-card glass-card">
+                    <a href="msa-bank-project.html" target="_blank" aria-label="View Project Details"
+                        style="display: block; text-decoration: none; color: inherit;">
+                        <div class="project-img atm-project-img"></div>
+                    </a>
+                    <div class="project-info">
+                        <h3>MSA Bank ATM Application</h3>
+                        <p>A comprehensive banking application simulating an ATM terminal. Features secure login,
+                            account creation, deposits, withdrawals, and balance inquiries with a custom dark-mode
+                            keypad interface.</p>
+                        <div class="skills" style="margin-top: 1rem; justify-content: flex-start;">
+                            <span class="skill-tag" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;">Java</span>
+                            <span class="skill-tag" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;">GUI</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card glass-card">
+                    <div class="project-img placeholder-2"></div>
+                    <div class="project-info">
+                        <h3>Interactive Web Interface</h3>
+                        <p>A responsive front-end project demonstrating my skills in HTML, CSS, JavaScript, and modern
+                            UI design. Includes glassmorphism aesthetics, scroll animations, and interactive elements.
+                        </p>
+                        <div class="skills" style="margin-top: 1rem; justify-content: flex-start;">
+                            <span class="skill-tag" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;">HTML/CSS</span>
+                            <span class="skill-tag" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;">JS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact section-padding hidden">
+            <h2 class="section-title">Contact Me</h2>
+            <div class="contact-container">
+                <div class="contact-info glass-card">
+                    <h3>Get In Touch</h3>
+                    <p>I'm always open to discussing new projects or opportunities to develop my skills.</p>
+                    <div class="contact-details">
+                        <p><i class="fas fa-envelope"></i> amineakkacha5@gmail.com</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://instagram.com/amine._.akka" target="_blank" aria-label="Instagram"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/in/mohammed-amin-akkacha-37931838a" target="_blank"
+                            aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://github.com/amineakkacha5-crypto" target="_blank" aria-label="GitHub"><i
+                                class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form glass-card">
+                    <form action="https://formspree.io/f/xqejdewb" method="POST">
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn primary glow" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scrolling Marquee -->
+    <div class="marquee-container fade-in">
+        <div class="marquee-content">
+            Currently Learning: Advanced Java Concepts • Exploring React & Next.js • Mastering REST APIs • Enhancing
+            UX/UI Skills • Developing Full-Stack Applications • Currently Learning: Advanced Java Concepts • Exploring
+            React & Next.js • Mastering REST APIs • Enhancing UX/UI Skills • Developing Full-Stack Applications •
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Mohammed Amin Akkacha. Crafted with passion.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

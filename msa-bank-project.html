@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSA Bank ATM - Project Details</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <nav class="navbar glass-effect">
+        <a href="index.html" class="logo" style="text-decoration: none;">MAA</a>
+        <div class="menu-icon" id="menu-icon">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">← Back to Portfolio</a></li>
+            <li>
+                <button id="theme-toggle" class="theme-btn" aria-label="Toggle Dark/Light Mode">
+                    <i class="fas fa-sun"></i>
+                </button>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="section-padding" style="padding-top: 120px;">
+        <div class="glass-card" style="max-width: 1000px; margin: 0 auto;">
+            <h1 class="title fade-in" style="font-size: 3rem; margin-bottom: 1rem;">MSA Bank ATM Application</h1>
+            <div class="skills fade-in delay-1" style="justify-content: flex-start; margin-bottom: 2rem;">
+                <span class="skill-tag">Java</span>
+                <span class="skill-tag">GUI</span>
+                <span class="skill-tag">Object-Oriented Programming</span>
+            </div>
+            
+            <div class="fade-in delay-2" style="margin-bottom: 3rem;">
+                <img src="msa-bank-screenshot.png.png" alt="MSA Bank ATM Interface" style="width: 100%; border-radius: 12px; border: 1px solid var(--glass-border); box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            </div>
+
+            <div class="project-details fade-in delay-3" style="color: var(--text-sec); font-size: 1.2rem; line-height: 1.8;">
+                <h2 style="color: var(--text-main); margin-bottom: 1rem;">Project Overview</h2>
+                <p style="margin-bottom: 2rem;">The MSA Bank ATM Application is a comprehensive Java-based desktop application designed to simulate the functionality of a real-world Automated Teller Machine. It provides users with a secure and intuitive interface to manage their banking needs.</p>
+
+                <h2 style="color: var(--text-main); margin-bottom: 1rem;">Key Features</h2>
+                <ul style="margin-bottom: 2rem; padding-left: 2rem; list-style-type: square;">
+                    <li style="margin-bottom: 0.5rem;"><strong>Secure Account Creation:</strong> A guided multi-step process for new users to set up an account securely.</li>
+                    <li style="margin-bottom: 0.5rem;"><strong>Custom Dark-Mode Interface:</strong> A visually appealing and modern Graphical User Interface (GUI) mimicking real ATM keypads and screens.</li>
+                    <li style="margin-bottom: 0.5rem;"><strong>Core Banking Operations:</strong> Users can perform deposits, withdrawals, and check their account balances seamlessly.</li>
+                    <li style="margin-bottom: 0.5rem;"><strong>Transaction Activity:</strong> Real-time feedback and recent activity tracking displayed prominently on the interface.</li>
+                </ul>
+
+                <h2 style="color: var(--text-main); margin-bottom: 1rem;">Technical Challenges & Solutions</h2>
+                <p>Building this application required a deep understanding of core Java concepts, including object-oriented design, event handling for the interactive keypad, and state management to ensure accurate account balances across multiple transactions.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer style="margin-top: auto;">
+        <p>&copy; 2026 Mohammed Amin Akkacha. Crafted with passion.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
