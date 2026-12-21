@@ -3,7 +3,7 @@
  * axes: light/grotesk-sans/chromatic-violet · posture: committed · draw: 617dab · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: S, paired the Java project with its transfer screen and implementation details */
 /* Hallmark · reworded "hi, i'm mohammed amin akkacha" to "Mohammed Amin Akkacha" · lead with the name at display size */
-/* Hallmark · reworded "software engineering student & aspiring full-stack develope|" to "Software engineering student looking for an internship." · replace the interrupted typing effect with a legible introduction */
+/* Hallmark · reworded "software engineering student & aspiring full-stack develope|" to "Software engineering student and aspiring full-stack developer." · replace the interrupted typing effect with a legible introduction */
 /* Hallmark · reworded "my projects" to "MSA Bank ATM Application" · one featured project now carries its own heading */
 /* Hallmark · dropped interactive web interface, get in touch, download your resume, your resume is ready! · the owner retired the portfolio project and the form and print controls provide their own labels */
 /* Hallmark · dismissed 42 · the centred links keep all five portfolio sections one click away and indicate the current section */
@@ -328,8 +328,43 @@ html:not(.js) .tools { display: none; }
 }
 .levels {
     display: grid;
-    gap: var(--space-lg);
+    gap: var(--space-xs);
     align-content: center;
+}
+.levels h3 { margin-bottom: var(--space-sm); }
+.tech-detail {
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-part);
+}
+.tech-detail summary {
+    min-height: 58px;
+    display: grid;
+    grid-template-columns: minmax(84px, auto) minmax(0, 1fr) auto;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    align-items: center;
+    cursor: pointer;
+    list-style: none;
+    border-radius: var(--radius-part);
+    font-weight: 550;
+}
+.tech-detail summary::-webkit-details-marker { display: none; }
+.tech-detail summary:hover { background: var(--color-paper-2); }
+.tech-detail summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.tech-icons { display: flex; align-items: center; gap: var(--space-xs); }
+.tech-icon { width: 32px; height: 32px; object-fit: contain; }
+.database-icon { fill: none; stroke: currentColor; stroke-width: 1.65; }
+.tech-chevron { color: var(--color-muted); }
+.tech-detail[open] .tech-chevron { transform: rotate(180deg); }
+.tech-detail[open] summary { color: var(--color-accent); }
+.tech-detail:not([open]) .tech-info { display: none; }
+.tech-info { padding: 0 var(--space-md) var(--space-md); }
+.tech-info p { margin: var(--space-xs) 0 var(--space-md); color: var(--color-muted); font-size: var(--text-md); }
+.tech-info .skill-name { font-size: var(--text-sm); font-weight: 400; }
+@media (prefers-reduced-motion: no-preference) {
+    .tech-chevron { transition: transform var(--dur-short) var(--ease-out); }
+    .tech-icon { transition: transform var(--dur-short) var(--ease-out); }
+    .tech-detail summary:hover .tech-icon, .tech-detail summary:focus-visible .tech-icon { transform: translateY(-3px); }
 }
 .skill-name {
     display: flex;
@@ -503,3 +538,59 @@ li::marker { color: var(--color-accent); }
     .resume-links { flex-direction: row; font-size: 10pt; }
     .resume-content li { break-inside: avoid; }
 }
+
+.availability {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: 44px;
+    margin-top: var(--space-md);
+    color: var(--color-accent);
+    font-weight: 550;
+    font-size: var(--text-sm);
+    text-decoration: underline;
+    text-underline-offset: .3em;
+}
+.identity .availability + .actions { margin-top: var(--space-md); }
+.page-loader { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+    ::view-transition-old(root), ::view-transition-new(root) {
+        animation-duration: var(--dur-short);
+        animation-timing-function: ease-in-out;
+    }
+    .intro-loading .page-loader {
+        display: grid;
+        place-items: center;
+        position: fixed;
+        inset: 0;
+        z-index: var(--z-modal);
+        background: var(--color-paper);
+        pointer-events: none;
+        animation: reveal-site 650ms forwards;
+        font: 700 clamp(3.5rem, 9vw, 6rem)/1 var(--font-display);
+        letter-spacing: -.065em;
+    }
+    .loader-dot { color: var(--color-accent); }
+    .intro-loading .page-loader > span { animation: enter-mark 650ms both; }
+    @keyframes reveal-site {
+        0%, 42% { opacity: 1; visibility: visible; }
+        100% { opacity: 0; visibility: hidden; }
+    }
+    @keyframes enter-mark {
+        0% { opacity: 0; transform: translateY(6px) scale(.96); }
+        30%, 55% { opacity: 1; transform: translateY(0) scale(1); }
+        100% { opacity: 0; transform: translateY(-4px) scale(1); }
+    }
+}
+@media (max-width: 46rem) {
+    .availability { margin-top: var(--space-xs); }
+    .tech-detail summary { grid-template-columns: minmax(65px, auto) minmax(0, 1fr) auto; }
+    .tech-icon { width: 28px; height: 28px; }
+}
+
+@media (min-width: 60rem) {
+    .sculpture { transform: translateY(calc(-1 * var(--space-lg))); }
+    #about { padding-block-end: var(--section-gap-s); }
+    #education { padding-block-start: var(--space-3xl); }
+}
+[data-theme="dark"] .tech-icon[src$="/java.svg"] { background: var(--color-logo-paper); border-radius: var(--space-2xs); padding: var(--space-2xs); }

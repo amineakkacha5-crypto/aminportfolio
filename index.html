@@ -11,6 +11,7 @@
     <script src="sculpture.js" defer></script>
 </head>
 <body>
+    <div class="page-loader" aria-hidden="true"><span>MAA<span class="loader-dot">.</span></span></div>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="navbar">
         <nav class="container" aria-label="Main navigation">
@@ -37,7 +38,8 @@
             <div class="container intro">
                 <div class="identity">
                     <h1>Mohammed<br> Amin Akkacha</h1>
-                    <p class="intro-role">Software engineering student looking for an internship.</p>
+                    <p class="intro-role">Software engineering student and aspiring full-stack developer.</p>
+                    <a class="availability" href="#contact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M3 13h18"/></svg>Open to internships</a>
                     <div class="actions">
                         <a class="btn primary" href="resume.html" target="_blank" rel="noopener"><svg class="icon file-text" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg>View résumé</a>
                         <a class="btn secondary" href="#contact"><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>Contact me</a>
@@ -63,8 +65,7 @@
                     <p>I built a desktop ATM simulator in Java. It handles account creation, sign-in, deposits, withdrawals and balance checks through a custom keypad.</p>
                     <p>I used Java event handlers to connect each key press to the transaction and keep the balance and activity history in sync.</p>
                     <div class="actions">
-                        <a class="btn primary" href="atm-demo.html">Try live demo</a>
-                        <a class="btn secondary" href="msa-bank-project.html" target="_blank" rel="noopener">View project</a>
+                        <a class="btn primary" href="msa-bank-project.html" target="_blank" rel="noopener">View project</a>
                     </div>
                 </div>
             </div>
@@ -77,22 +78,63 @@
                 <p>My goal is to become a full-stack developer. I build responsive layouts with HTML and CSS, add interactions with JavaScript and study relational databases using SQL.</p>
             </div>
             <div class="levels">
-                <div class="skill-bar">
-                    <div class="skill-name"><label for="skill85">Java (Core)</label><span>85%</span></div>
-                    <progress class="bar-fill" id="skill85" value="85" max="100">85%</progress>
-                </div>
-                <div class="skill-bar">
-                    <div class="skill-name"><label for="skill90">HTML5 &amp; CSS3</label><span>90%</span></div>
-                    <progress class="bar-fill" id="skill90" value="90" max="100">90%</progress>
-                </div>
-                <div class="skill-bar">
-                    <div class="skill-name"><label for="skill70">JavaScript</label><span>70%</span></div>
-                    <progress class="bar-fill" id="skill70" value="70" max="100">70%</progress>
-                </div>
-                <div class="skill-bar">
-                    <div class="skill-name"><label for="skill80">SQL / Databases</label><span>80%</span></div>
-                    <progress class="bar-fill" id="skill80" value="80" max="100">80%</progress>
-                </div>
+                <h3>Technologies I use</h3>
+                <details class="tech-detail" name="technologies" open>
+                    <summary>
+                        <span class="tech-icons"><img class="tech-icon" src="assets/java.svg" alt="" width="32" height="32"></span>
+                        <span>Java (Core)</span>
+                        <svg class="tech-chevron icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </summary>
+                    <div class="tech-info">
+                        <p>Object-oriented programming, event handling and application logic in my ATM project.</p>
+                        <div class="skill-name">
+                            <label for="skill85">Self-assessed proficiency</label><span>85%</span>
+                        </div>
+                        <progress class="bar-fill" id="skill85" value="85" max="100">85%</progress>
+                    </div>
+                </details>
+                <details class="tech-detail" name="technologies">
+                    <summary>
+                        <span class="tech-icons"><img class="tech-icon" src="assets/html5.svg" alt="" width="32" height="32"><img class="tech-icon" src="assets/css3.svg" alt="" width="32" height="32"></span>
+                        <span>HTML5 &amp; CSS3</span>
+                        <svg class="tech-chevron icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </summary>
+                    <div class="tech-info">
+                        <p>Responsive pages, accessible layouts and interface styling.</p>
+                        <div class="skill-name">
+                            <label for="skill90">Self-assessed proficiency</label><span>90%</span>
+                        </div>
+                        <progress class="bar-fill" id="skill90" value="90" max="100">90%</progress>
+                    </div>
+                </details>
+                <details class="tech-detail" name="technologies">
+                    <summary>
+                        <span class="tech-icons"><img class="tech-icon" src="assets/javascript.svg" alt="" width="32" height="32"></span>
+                        <span>JavaScript</span>
+                        <svg class="tech-chevron icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </summary>
+                    <div class="tech-info">
+                        <p>Browser interactions, event listeners and interactive 3D graphics.</p>
+                        <div class="skill-name">
+                            <label for="skill70">Self-assessed proficiency</label><span>70%</span>
+                        </div>
+                        <progress class="bar-fill" id="skill70" value="70" max="100">70%</progress>
+                    </div>
+                </details>
+                <details class="tech-detail" name="technologies">
+                    <summary>
+                        <span class="tech-icons"><svg class="tech-icon database-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></svg></span>
+                        <span>SQL / Databases</span>
+                        <svg class="tech-chevron icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </summary>
+                    <div class="tech-info">
+                        <p>Relational database concepts, queries and data management.</p>
+                        <div class="skill-name">
+                            <label for="skill80">Self-assessed proficiency</label><span>80%</span>
+                        </div>
+                        <progress class="bar-fill" id="skill80" value="80" max="100">80%</progress>
+                    </div>
+                </details>
             </div>
         </section>
 
