@@ -15,7 +15,6 @@ I am a dedicated Software Engineering student in my first year, focused on build
 
 ## Projects
 - **Java Core Application:** A hands-on algorithm and data structures project developed to solidify core programming concepts.
-- **Interactive Web Interface:** A responsive front-end project demonstrating my skills in HTML, CSS, JavaScript, and modern UI design.
 
 ## Education
 **Software Engineering Student** – First Year

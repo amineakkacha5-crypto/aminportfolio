@@ -20,7 +20,7 @@ Keep the menu and theme controls keyboard accessible. Place visible labels above
 
 ## Motion
 
-Use native scrolling and short press feedback. Respect reduced motion. Keep the introduction readable immediately.
+Use native scrolling and short press feedback. Respect reduced motion. Keep the introduction readable immediately. The knot responds to pointer movement, with a static image for touch, reduced motion and browsers without WebGL 2.
 
 ## Exports
 

@@ -1,10 +1,11 @@
 /* Hallmark · shape: Index First · genre: atmospheric · theme: Ribbon (deal 1/3, seed software-engineering-student-presents-ea14·34efcaba·2026-12-21·r0) · redesign: full
  * hero: Stage · nav: centred links · footer: letter close · imagery: product screenshots · signature: violet parametric trefoil · ribbon: daylight with portfolio violet
  * axes: light/grotesk-sans/chromatic-violet · posture: committed · draw: 617dab · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: S, gave the web project its original portfolio screenshot */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: S, paired the Java project with its transfer screen and implementation details */
 /* Hallmark · reworded "hi, i'm mohammed amin akkacha" to "Mohammed Amin Akkacha" · lead with the name at display size */
-/* Hallmark · reworded "software engineering student & aspiring full-stack develope|" to "Software engineering student and aspiring full-stack developer." · replace the interrupted typing effect with a legible introduction */
-/* Hallmark · dropped get in touch, download your resume, your resume is ready! · remove repeated action headings above the form and print controls */
+/* Hallmark · reworded "software engineering student & aspiring full-stack develope|" to "Software engineering student looking for an internship." · replace the interrupted typing effect with a legible introduction */
+/* Hallmark · reworded "my projects" to "MSA Bank ATM Application" · one featured project now carries its own heading */
+/* Hallmark · dropped interactive web interface, get in touch, download your resume, your resume is ready! · the owner retired the portfolio project and the form and print controls provide their own labels */
 /* Hallmark · dismissed 42 · the centred links keep all five portfolio sections one click away and indicate the current section */
 /* Hallmark · dismissed 77 · the résumés are print documents and the case study groups its three topics under the application screenshot */
 /* Hallmark · hero-review: subagent, ship · finish-review: subagent, 1 finding resolved · gap: none */
@@ -195,7 +196,22 @@ html:not(.js) .tools { display: none; }
 }
 .social-links .icon { width: 22px; height: 22px; }
 .sculpture { position: relative; }
-.sculpture img {
+.sculpture canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+}
+.sculpture.interactive canvas { opacity: 1; }
+.sculpture.interactive img { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+    .sculpture img, .sculpture canvas {
+        transition: opacity var(--dur-micro) ease-out;
+    }
+}
+.sculpture :is(img, canvas) {
     width: 100%;
     transform: translate(-3%, 0);
 }
@@ -215,7 +231,7 @@ html:not(.js) .tools { display: none; }
     .intro { min-height: 550px; }
     .nav-links { gap: var(--space-lg); }
     .identity h1 { font-size: 6.55vw; }
-    .sculpture img { transform: none; }
+    .sculpture :is(img, canvas) { transform: none; }
     .btn { padding-inline: var(--space-md); }
 }
 @media (max-width: 46rem) {
@@ -256,7 +272,7 @@ html:not(.js) .tools { display: none; }
     .contact-info .social-links { justify-content: flex-start; }
     .btn { min-height: 48px; padding-inline: var(--space-md); }
     .sculpture { width: min(92%, 380px); }
-    .sculpture img { transform: translateX(-3%); }
+    .sculpture :is(img, canvas) { transform: translateX(-3%); }
 }
 @media (max-width: 23rem) {
     .btn { font-size: .9375rem; padding-inline: var(--space-sm); }
@@ -276,7 +292,7 @@ html:not(.js) .tools { display: none; }
     inset-inline: var(--gutter);
     border-top: 1px solid var(--color-rule);
 }
-.pair, .project-grid {
+.pair {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--gap-columns);
@@ -288,25 +304,24 @@ html:not(.js) .tools { display: none; }
 }
 .chapter p { margin-top: var(--space-sm); }
 .pair > p { margin-top: 0; }
-.project-grid { margin-top: var(--space-xl); }
-.project-grid img, .case img {
+.featured-project { align-items: center; }
+.featured-project img, .case img {
     width: 100%;
     border-radius: var(--radius-card);
 }
-.project-grid img {
-    aspect-ratio: 1.6;
-    object-fit: cover;
-    object-position: top;
+.project-link {
+    display: block;
+    border-radius: var(--radius-card);
 }
-.project-link { display: block; }
-.project-grid h3 {
-    margin-top: var(--space-lg);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-sm);
+.project-link:hover {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
 }
-.project-grid h3 .icon { width: 24px; height: 24px; }
+.featured-project p { max-width: 49ch; margin-top: var(--space-md); }
+.featured-project .btn { margin-top: var(--space-lg); }
+@media (min-width: 60rem) {
+    .featured-project > div { padding-left: var(--space-copy); }
+}
 .about-copy p, .contact-info p {
     margin-top: var(--space-lg);
     max-width: 45ch;
@@ -450,11 +465,9 @@ li::marker { color: var(--color-accent); }
 
 @media (max-width: 46rem) {
     :root { --space-block: 48px; }
-    .pair, .project-grid {
+    .pair {
         grid-template-columns: minmax(0, 1fr);
     }
-    .project-grid { margin-top: var(--space-lg); }
-    .project-grid h3 { margin-top: var(--space-md); }
     .chapter p, .resume-content p, .resume-content li, .features {
         font-size: 1.0625rem;
     }
