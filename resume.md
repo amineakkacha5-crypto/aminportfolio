@@ -6,7 +6,7 @@
 ---
 
 ## About Me
-I am a dedicated Software Engineering student in my first year, focused on building a strong foundation in core programming and database management. I am passionate about solving problems through code and am currently honing my skills in both front-end design and back-end logic.
+I am a dedicated Software Engineering student in my second year, focused on building a strong foundation in core programming and database management. I am passionate about solving problems through code and am currently honing my skills in both front-end design and back-end logic.
 
 ## Skills
 - **Languages:** Java (Core)
@@ -17,5 +17,5 @@ I am a dedicated Software Engineering student in my first year, focused on build
 - **Java Core Application:** A hands-on algorithm and data structures project developed to solidify core programming concepts.
 
 ## Education
-**Software Engineering Student** – First Year
+**Software Engineering Student** – Second Year
 Focused on programming fundamentals, software architecture, and practical application development.
