@@ -1,137 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <title>Mohammed Amin Akkacha - Resume</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 40px;
-        }
-
-        h1 {
-            margin-bottom: 5px;
-            color: #111;
-            font-size: 2.5em;
-        }
-
-        .subtitle {
-            color: #555;
-            font-size: 1.2em;
-            margin-top: 0;
-        }
-
-        .contact {
-            font-size: 0.9em;
-            margin-bottom: 30px;
-            border-bottom: 2px solid #ccc;
-            padding-bottom: 10px;
-        }
-
-        h2 {
-            color: #222;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 5px;
-            margin-top: 30px;
-        }
-
-        ul {
-            list-style-type: square;
-            padding-left: 20px;
-        }
-
-        li {
-            margin-bottom: 8px;
-        }
-
-        .print-btn-container {
-            text-align: center;
-            margin-bottom: 40px;
-            border: 1px dashed #ccc;
-            padding: 20px;
-            background: #f9f9f9;
-            border-radius: 8px;
-        }
-
-        .print-btn {
-            background-color: #6366f1;
-            color: white;
-            padding: 12px 24px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1.1rem;
-            font-weight: bold;
-        }
-
-        .print-btn:hover {
-            background-color: #4f46e5;
-        }
-
-        @media print {
-            .print-btn-container {
-                display: none;
-            }
-
-            body {
-                padding: 0;
-                margin: 0;
-            }
-        }
-    </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mohammed Amin Akkacha | Résumé</title>
+    <meta name="description" content="Education, technical skills and projects of Mohammed Amin Akkacha, a software engineering student.">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
 </head>
-
 <body>
-    <div class="print-btn-container">
-        <h3>📄 Your Resume is Ready!</h3>
-        <p>Click the button below to save this page as a PDF file to your computer. (Usually found in the 'Destination'
-            dropdown in the print window).</p>
-        <button class="print-btn" onclick="window.print()">Save as PDF</button>
-    </div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="navbar">
+        <nav class="container" aria-label="Main navigation">
+            <a class="logo" href="index.html" aria-label="MAA home">MAA<span aria-hidden="true">.</span></a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html"><svg class="icon arrow-left" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>Back to portfolio</a></li>
+            </ul>
+            <div class="tools">
+                <button type="button" id="theme-toggle" aria-label="Switch to dark mode">
+                    <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg>
+                </button>
+                <button type="button" id="menu-icon" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+                    <svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" /></svg><svg class="icon x" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+    <main id="main" class="container resume">
+        <div class="print-btn-container">
+            <p>Choose “Save as PDF” in the print dialog to download a copy.</p>
+            <button class="btn primary" onclick="window.print()"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></svg>Save as PDF</button>
+        </div>
+        <article class="resume-content">
+            <h1>Mohammed Amin Akkacha</h1>
+            <p class="lead">Software Engineering Student &amp; Aspiring Full-Stack Developer</p>
+            <div class="resume-links">
+                <a class="email" href="mailto:amineakkacha5@gmail.com">amineakkacha5@gmail.com</a><span>linkedin.com/in/mohammed-amin-akkacha-37931838a</span>
+            </div>
+            <h2>About Me</h2>
+            <p>As a first-year software engineering student, I’m studying
+                programming and database management. I enjoy solving problems through code and work on both front-end design and back-end logic.</p>
 
-    <h1>Mohammed Amin Akkacha</h1>
-    <p class="subtitle">Software Engineering Student & Aspiring Full-Stack Developer</p>
+            <h2>Skills</h2>
+            <ul>
+                <li><strong>Languages:</strong> Java (Core)</li>
+                <li><strong>Web Development:</strong> HTML5, CSS3, JavaScript (Responsive Web Design)</li>
+                <li><strong>Databases:</strong> SQL, Relational Database Management</li>
+            </ul>
 
-    <div class="contact">
-        <strong>Email:</strong> amineakkacha5@gmail.com &nbsp;&nbsp;|&nbsp;&nbsp; <strong>LinkedIn:</strong>
-        linkedin.com/in/mohammed-amin-akkacha-37931838a
-    </div>
+            <h2>Projects</h2>
+            <ul>
+                <li><strong>Java Core Application:</strong> A hands-on algorithm and data structures project developed to solidify core programming concepts.</li>
+                <li><strong>Interactive Web Interface:</strong> A responsive front-end project demonstrating my skills in HTML, CSS, JavaScript, and modern UI design.</li>
+            </ul>
 
-    <h2>About Me</h2>
-    <p>I am a dedicated Software Engineering student in my first year, focused on building a strong foundation in core
-        programming and database management. I am passionate about solving problems through code and am currently honing
-        my skills in both front-end design and back-end logic.</p>
-
-    <h2>Skills</h2>
-    <ul>
-        <li><strong>Languages:</strong> Java (Core)</li>
-        <li><strong>Web Development:</strong> HTML5, CSS3, JavaScript (Responsive Web Design)</li>
-        <li><strong>Databases:</strong> SQL, Relational Database Management</li>
-    </ul>
-
-    <h2>Projects</h2>
-    <ul>
-        <li><strong>Java Core Application:</strong> A hands-on algorithm and data structures project developed to
-            solidify core programming concepts.</li>
-        <li><strong>Interactive Web Interface:</strong> A responsive front-end project demonstrating my skills in HTML,
-            CSS, JavaScript, and modern UI design.</li>
-    </ul>
-
-    <h2>Education</h2>
-    <ul>
-        <li><strong>Software Engineering</strong> – First Year Student<br>
-            Currently focusing on programming fundamentals, software architecture, and practical application
-            development.
-        </li>
-    </ul>
-
+            <h2>Education</h2>
+            <ul>
+                <li><strong>Software Engineering</strong>, first year<br>
+                    Currently focusing on programming fundamentals, software architecture, and practical application development.</li>
+            </ul>
+        </article>
+    </main>
     <script>
-        window.onload = () => { setTimeout(() => window.print(), 500); };
+        window.onload = () => {
+            setTimeout(() => window.print(), 500);
+        };
     </script>
 </body>
 
