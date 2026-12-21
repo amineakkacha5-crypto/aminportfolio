@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MSA Bank ATM demo | Mohammed Amin Akkacha</title>
+    <meta name="description" content="Try a browser version of my Java ATM simulator using sample accounts and fictional balances.">
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/icon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="atm.css">
+    <script src="script.js"></script>
+    <script src="atm.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="navbar">
+        <nav class="container" aria-label="Main navigation">
+            <a class="logo" href="index.html" aria-label="MAA home">MAA<span aria-hidden="true">.</span></a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="msa-bank-project.html"><svg class="icon arrow-left" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>Project details</a></li>
+            </ul>
+            <div class="tools">
+                <button type="button" id="theme-toggle" aria-label="Switch to dark mode">
+                    <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg>
+                </button>
+                <button type="button" id="menu-icon" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+                    <svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" /></svg><svg class="icon x" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+    <main id="main" class="container simulator">
+        <div class="demo-heading">
+            <div>
+                <h1>MSA Bank ATM</h1>
+                <p>Simulation with fictional money. Reloading resets all accounts.</p>
+            </div>
+            <button type="button" class="btn secondary" id="reset" hidden>Reset demo</button>
+        </div>
+        <noscript>This demo uses JavaScript. You can still <a href="msa-bank-project.html">read the project details</a>.</noscript>
+
+        <div class="terminal" id="terminal" hidden>
+            <div class="account-pane">
+                <div class="bank-card">
+                    <div class="bank-name"><span class="bank-mark" aria-hidden="true"></span>MSA Bank</div>
+                    <div class="card-copy">
+                        <p id="card-label">ATM simulator</p>
+                        <p id="card-value">Welcome</p>
+                    </div>
+                    <div class="card-foot">
+                        <span id="profile">Demo account</span>
+                        <span id="account-number"></span>
+                    </div>
+                </div>
+                <p id="rule">Try a deposit, withdrawal or transfer and see how each account handles it.</p>
+                <div id="balances" hidden>
+                    <div class="segments" role="group" aria-label="Active balance">
+                        <button type="button" data-bucket="current">Current <span id="current"></span></button>
+                        <button type="button" data-bucket="savings">Savings <span id="savings"></span></button>
+                    </div>
+                    <p id="low-funds" hidden>Your total balance is £50 or less.</p>
+                    <button type="button" class="text-button" id="switch">Switch account</button>
+                </div>
+            </div>
+            <div class="control-pane">
+                <section id="welcome">
+                    <h2 tabindex="-1">Choose an account</h2>
+                    <p>Switch accounts at any time to see both sides of a transfer.</p>
+                    <div class="profiles">
+                        <button type="button" data-id="10001"><strong>Student</strong><span>£200 daily withdrawal limit</span></button>
+                        <button type="button" data-id="10002"><strong>Prime</strong><span>£500 current account overdraft</span></button>
+                        <button type="button" data-id="213"><strong>Saving</strong><span>3% interest on savings deposits</span></button>
+                    </div>
+                </section>
+                <section id="transaction" hidden>
+                    <h2 class="visually-hidden" tabindex="-1">Make a transaction</h2>
+                    <div class="segments" role="group" aria-label="Transaction type">
+                        <button type="button" data-operation="deposit">Deposit</button>
+                        <button type="button" data-operation="withdraw">Withdraw</button>
+                        <button type="button" data-operation="transfer">Transfer</button>
+                    </div>
+                    <div class="options">
+                        <label id="currency-label">Currency
+                            <select id="currency">
+                                <option value="GBP">GBP (£)</option>
+                                <option value="EUR">EUR (€)</option>
+                                <option value="USD">USD ($)</option>
+                            </select>
+                        </label>
+                        <label id="target-label" hidden>Send to
+                            <select id="target"></select>
+                        </label>
+                        <p id="withdraw-hint" hidden></p>
+                    </div>
+                    <label class="amount-box">
+                        <span id="amount-label">Deposit into current</span>
+                        <span class="amount-display"><span aria-hidden="true" id="symbol">£</span><input id="amount" aria-describedby="feedback" type="text" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="0"></span>
+                    </label>
+                    <p id="feedback" role="status"></p>
+                    <div class="keypad" role="group" aria-label="Amount keypad">
+                        <button type="button" data-key="7">7</button>
+                        <button type="button" data-key="8">8</button>
+                        <button type="button" data-key="9">9</button>
+                        <button type="button" data-key="4">4</button>
+                        <button type="button" data-key="5">5</button>
+                        <button type="button" data-key="6">6</button>
+                        <button type="button" data-key="1">1</button>
+                        <button type="button" data-key="2">2</button>
+                        <button type="button" data-key="3">3</button>
+                        <button type="button" data-key="Clear">Clear</button>
+                        <button type="button" data-key="0">0</button>
+                        <button type="button" data-key="Delete">Delete</button>
+                    </div>
+                    <button class="accept" id="review" type="button">Review deposit</button>
+                </section>
+                <section id="summary" hidden>
+                    <h2 tabindex="-1" id="summary-title"></h2>
+                    <dl id="details"></dl>
+                    <div class="summary-buttons">
+                        <button class="accept" type="button" id="confirm">Confirm</button>
+                        <button class="text-button" type="button" id="edit">Edit amount</button>
+                        <button class="text-button" type="button" id="cancel">Cancel</button>
+                        <button class="accept" type="button" id="again">New transaction</button>
+                    </div>
+                </section>
+            </div>
+            <section class="activity" id="activity" hidden>
+                <h2>Recent activity</h2>
+                <ol id="records"></ol>
+            </section>
+        </div>
+        <div class="demo-links">
+            <a href="msa-bank-project.html">Read the project overview</a>
+            <a href="https://github.com/amineakkacha5-crypto/ATM-GP-AM-SI/tree/main/src/main/java/com/atmbanksimulator" target="_blank" rel="noopener">View Java source on GitHub</a>
+        </div>
+        <dialog id="reset-dialog" aria-labelledby="reset-title">
+            <h2 id="reset-title">Reset all demo accounts?</h2>
+            <p>This restores the starting balances and clears your demo transactions.</p>
+            <form method="dialog">
+                <button class="btn secondary" value="cancel" autofocus>Cancel</button>
+                <button class="btn primary" value="reset">Reset demo</button>
+            </form>
+        </dialog>
+    </main>
+</body>
+</html>

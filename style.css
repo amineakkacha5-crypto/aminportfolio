@@ -318,7 +318,7 @@ html:not(.js) .tools { display: none; }
     outline-offset: 3px;
 }
 .featured-project p { max-width: 49ch; margin-top: var(--space-md); }
-.featured-project .btn { margin-top: var(--space-lg); }
+.featured-project .actions { margin-top: var(--space-lg); }
 @media (min-width: 60rem) {
     .featured-project > div { padding-left: var(--space-copy); }
 }
