@@ -1,17 +1,17 @@
 # Mohammed Amin Akkacha
-*Software Engineering Student & Aspiring Full-Stack Developer*
+*Second-year Software Engineering Student*
 
 **Email:** amineakkacha5@gmail.com | **LinkedIn:** linkedin.com/in/mohammed-amin-akkacha-37931838a
 
 ---
 
 ## About Me
-I am a dedicated Software Engineering student in my second year, focused on building a strong foundation in core programming and database management. I am passionate about solving problems through code and am currently honing my skills in both front-end design and back-end logic.
+Aspiring full-stack developer with an interest in application logic, responsive interfaces and relational databases. Seeking a software engineering internship to contribute to practical projects and develop maintainable software.
 
 ## Skills
-- **Languages:** Java (Core)
-- **Web Development:** HTML5, CSS3, JavaScript (Responsive UI/UX)
-- **Databases:** SQL, Relational Database Management
+- **Java:** Object-oriented programming, event handling and application logic
+- **Web development:** HTML5, CSS3, JavaScript, responsive layouts and DOM events
+- **Databases:** Relational data models and SQL queries
 
 ## Projects
 - **Java Core Application:** A hands-on algorithm and data structures project developed to solidify core programming concepts.

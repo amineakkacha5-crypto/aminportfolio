@@ -4,6 +4,7 @@
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: S, paired the Java project with its transfer screen and implementation details */
 /* Hallmark · reworded "hi, i'm mohammed amin akkacha" to "Mohammed Amin Akkacha" · lead with the name at display size */
 /* Hallmark · reworded "software engineering student & aspiring full-stack develope|" to "Software engineering student and aspiring full-stack developer." · replace the interrupted typing effect with a legible introduction */
+/* Hallmark · reworded "first-year software engineering student" to "second-year software engineering student" · the owner is now in the second year */
 /* Hallmark · reworded "my projects" to "MSA Bank ATM Application" · one featured project now carries its own heading */
 /* Hallmark · dropped interactive web interface, get in touch, download your resume, your resume is ready! · the owner retired the portfolio project and the form and print controls provide their own labels */
 /* Hallmark · dismissed 42 · the centred links keep all five portfolio sections one click away and indicate the current section */
@@ -359,37 +360,12 @@ html:not(.js) .tools { display: none; }
 .tech-detail[open] summary { color: var(--color-accent); }
 .tech-detail:not([open]) .tech-info { display: none; }
 .tech-info { padding: 0 var(--space-md) var(--space-md); }
-.tech-info p { margin: var(--space-xs) 0 var(--space-md); color: var(--color-muted); font-size: var(--text-md); }
-.tech-info .skill-name { font-size: var(--text-sm); font-weight: 400; }
+.tech-info p { margin: var(--space-xs) 0 0; color: var(--color-muted); font-size: var(--text-md); }
 @media (prefers-reduced-motion: no-preference) {
     .tech-chevron { transition: transform var(--dur-short) var(--ease-out); }
     .tech-icon { transition: transform var(--dur-short) var(--ease-out); }
     .tech-detail summary:hover .tech-icon, .tech-detail summary:focus-visible .tech-icon { transform: translateY(-3px); }
 }
-.skill-name {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    font-weight: 550;
-    margin-bottom: var(--space-xs);
-}
-.skill-name span {
-    font-variant-numeric: tabular-nums;
-    color: var(--color-muted);
-}
-progress {
-    display: block;
-    width: 100%;
-    height: 6px;
-    border: none;
-    border-radius: var(--radius-pill);
-    appearance: none;
-    background: var(--color-rule);
-    accent-color: var(--color-accent);
-}
-progress::-webkit-progress-bar { background: var(--color-rule); border-radius: inherit; }
-progress::-webkit-progress-value { background: var(--color-accent); border-radius: inherit; }
-progress::-moz-progress-bar { background: var(--color-accent); border-radius: inherit; }
 .timeline article + article {
     border-top: 1px solid var(--color-rule);
     margin-top: var(--space-copy);
@@ -481,7 +457,17 @@ li::marker { color: var(--color-accent); }
     border-bottom: 1px solid var(--color-rule);
 }
 .print-btn-container p { color: var(--color-muted); }
-.print-btn-container button { flex-shrink: 0; }
+.cv-actions { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
+.cv-actions .btn { flex-shrink: 0; }
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: var(--space-md);
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: .25em;
+}
 .resume h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
 .resume .lead { margin-block: var(--space-md); font-size: var(--text-lead); }
 .resume-links {
@@ -497,6 +483,7 @@ li::marker { color: var(--color-accent); }
     padding-top: var(--space-lg);
 }
 .resume-content strong { color: var(--color-ink); }
+.print-link { display: none; }
 
 @media (max-width: 46rem) {
     :root { --space-block: 48px; }
@@ -522,20 +509,25 @@ li::marker { color: var(--color-accent); }
     }
     .navbar, .skip-link, .print-btn-container { display: none; }
     .container { padding: 0; }
-    .resume h1 { font-size: 26pt; }
+    .resume { padding-bottom: 0; }
+    .resume h1 { font-size: 29pt; max-width: none; text-wrap: wrap; }
     .resume-content, .resume-content p, .resume-content li {
-        font-size: 10.5pt;
-        line-height: 1.38;
+        font-size: 11.5pt;
+        line-height: 1.47;
     }
     .resume h2 {
         padding-top: var(--space-xs);
-        margin-block: var(--space-md) var(--space-xs);
+        margin-block: var(--space-lg) var(--space-xs);
         font-size: 14pt;
+        max-width: none;
         break-after: avoid;
     }
     .resume-content li + li { margin-top: var(--space-2xs); }
     .resume .lead { font-size: 12pt; margin-block: var(--space-xs); }
-    .resume-links { flex-direction: row; font-size: 10pt; }
+    .resume-links { flex-direction: row; gap: var(--space-2xs) var(--space-md); font-size: 9.5pt; }
+    .resume-links a { text-decoration: none; }
+    .web-link { display: none; }
+    .print-link { display: inline; }
     .resume-content li { break-inside: avoid; }
 }
 
