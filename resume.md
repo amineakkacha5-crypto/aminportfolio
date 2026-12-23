@@ -14,6 +14,8 @@ Aspiring full-stack developer with an interest in application logic, responsive 
 - **Databases:** Relational data models and SQL queries
 
 ## Projects
+- **HappyShop Click & Collect:** A Java shop application extended from university starter code, with sign-in for four roles, stock reservations using SQL transactions and salted password hashes.
+- **MSA Bank ATM Application:** A Java ATM simulator with account creation, transfers, four account types and a custom GUI.
 - **Java Core Application:** A hands-on algorithm and data structures project developed to solidify core programming concepts.
 
 ## Education

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HappyShop | Mohammed Amin Akkacha</title>
+    <meta name="description" content="A Java click-and-collect shop with accounts, stock reservations and store collection.">
+    <link rel="canonical" href="https://amineakkacha5-crypto.github.io/aminportfolio/happyshop-project.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="HappyShop | Mohammed Amin Akkacha">
+    <meta property="og:description" content="A Java click-and-collect shop with accounts, stock reservations and store collection.">
+    <meta property="og:url" content="https://amineakkacha5-crypto.github.io/aminportfolio/happyshop-project.html">
+    <meta property="og:image" content="https://amineakkacha5-crypto.github.io/aminportfolio/assets/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/icon.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="navbar">
+        <nav class="container" aria-label="Main navigation">
+            <a class="logo" href="index.html" aria-label="MAA home">MAA<span aria-hidden="true">.</span></a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html"><svg class="icon arrow-left" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>Back to portfolio</a></li>
+            </ul>
+            <div class="tools">
+                <button type="button" id="theme-toggle" aria-label="Switch to dark mode">
+                    <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg>
+                </button>
+                <button type="button" id="menu-icon" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+                    <svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" /></svg><svg class="icon x" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+    <main class="container case" id="main">
+        <section class="case-intro hero pair">
+            <div>
+                <h1>HappyShop Click &amp; Collect</h1>
+                <p class="lead">A Java desktop application for ordering from a shop and collecting in store.</p>
+                <div class="actions">
+                    <a class="btn primary" href="https://github.com/amineakkacha5-crypto/happyshop" target="_blank" rel="noopener">Java source</a>
+                </div>
+            </div>
+            <a class="expand" href="assets/happyshop-receipt.png" target="_blank" rel="noopener" aria-label="Open full-size HappyShop screenshot"><img class="light-shot" src="assets/happyshop-receipt.png" width="1960" height="1300" alt="HappyShop receipt with a collection reference and a total of £56.96"></a>
+        </section>
+        <section class="case-details chapter">
+            <div class="pair">
+                <h2>Project overview</h2>
+                <p>A customer chooses a store, fills a trolley and gets a collection reference. A picker prepares the order, and staff check the reference when the customer arrives.</p>
+            </div>
+            <div class="pair">
+                <h2>What I added</h2>
+                <div>
+                <ul class="features">
+                    <li>Sign-in for customers, pickers, warehouse staff and managers</li>
+                    <li>Passwords stored as salted PBKDF2 hashes</li>
+                    <li>Three pickup stores, each with its own stock</li>
+                    <li>Stock held for ten minutes during checkout</li>
+                    <li>Collection references and a seven-day collection period</li>
+                    <li>A manager dashboard for accounts, stock and orders</li>
+                </ul>
+                <p class="feature-note">I built these on top of HappyShop starter code from the University of Brighton.</p>
+                </div>
+            </div>
+            <div class="pair">
+                <h2>Technical challenge</h2>
+                <p>Two people can pay for the last item at the same moment. The database only lowers the stock if enough is left. If any item is short, the whole reservation is undone and the customer sees what is still available.</p>
+            </div>
+            <div class="pair">
+                <h2>Manager dashboard</h2>
+                <a class="expand" href="assets/happyshop-manager.png" target="_blank" rel="noopener" aria-label="Open full-size manager dashboard"><img class="light-shot" src="assets/happyshop-manager.png" width="1880" height="1288" alt="HappyShop manager dashboard with accounts and an order ready for collection" loading="lazy"></a>
+            </div>
+            <div class="pair">
+                <h2>Current limits</h2>
+                <p>Payments are simulated, and the stores and products are sample data. The database runs on one computer, so this isn’t an online shop.</p>
+            </div>
+        </section>
+    </main>
+    <footer class="container">
+        <p>© 2026 Mohammed Amin Akkacha</p>
+    </footer>
+</body>
+</html>

@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>MSA Bank ATM | Mohammed Amin Akkacha</title>
     <meta name="description" content="A Java ATM simulator with a custom keypad, account management and transaction history.">
+    <link rel="canonical" href="https://amineakkacha5-crypto.github.io/aminportfolio/msa-bank-project.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="MSA Bank ATM | Mohammed Amin Akkacha">
+    <meta property="og:description" content="A Java ATM simulator with a custom keypad, account management and transaction history.">
+    <meta property="og:url" content="https://amineakkacha5-crypto.github.io/aminportfolio/msa-bank-project.html">
+    <meta property="og:image" content="https://amineakkacha5-crypto.github.io/aminportfolio/assets/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" sizes="64x64" href="assets/icon.png">
     <link rel="stylesheet" href="style.css">
     <script src="script.js"></script>
@@ -44,17 +53,38 @@
                 <p>The interface pairs a keypad with a transaction screen. Users can follow each step of a transfer and check the account balance alongside their recent activity.</p>
             </div>
             <div class="pair">
-                <h2>Key features</h2>
+                <h2>What I added</h2>
+                <div>
                 <ul class="features">
-                    <li>Guided account creation and secure sign-in</li>
-                    <li>A dark interface with a custom ATM keypad</li>
-                    <li>Deposits, withdrawals and balance checks</li>
-                    <li>Immediate transaction feedback and recent activity</li>
+                    <li>Account creation and password changes from the keypad</li>
+                    <li>Transfers with a review step before the money moves</li>
+                    <li>Separate current and savings balances</li>
+                    <li>Euro and dollar deposits, converted at fixed rates</li>
+                    <li>Receipts, mini statements and recent activity</li>
+                    <li>Automatic sign-out when nobody is using the ATM</li>
                 </ul>
+                <p class="feature-note">The university starter code could already sign in, deposit, withdraw and show a balance.</p>
+                </div>
             </div>
             <div class="pair">
-                <h2>Technical challenges &amp; solutions</h2>
-                <p>The challenge was keeping balances accurate across multiple transactions. I used object-oriented programming in Java to manage account state and event handlers to process each keypad press.</p>
+                <h2>Four account types</h2>
+                <div>
+                <ul class="features">
+                    <li><strong>Standard:</strong> withdraw up to the balance</li>
+                    <li><strong>Student:</strong> withdraw up to £100 a day</li>
+                    <li><strong>Prime:</strong> an overdraft of up to £500</li>
+                    <li><strong>Saving:</strong> a 2% bonus on savings deposits</li>
+                </ul>
+                <p class="feature-note">These are the default rules. Each type extends the standard account class and changes only what is different.</p>
+                </div>
+            </div>
+            <div class="pair">
+                <h2>Technical challenge</h2>
+                <p>A transfer has two halves: money leaves one account and reaches another. If the deposit fails, my code puts the withdrawn money back, so nothing is lost.</p>
+            </div>
+            <div class="pair">
+                <h2>What I would improve</h2>
+                <p>Passwords are saved as readable text, so this is a simulator and not a secure login. In <a class="text-link" href="happyshop-project.html">HappyShop</a>, I store salted password hashes instead.</p>
             </div>
         </section>
     </main>

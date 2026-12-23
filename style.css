@@ -750,3 +750,10 @@ li::marker { color: var(--color-accent); }
     .roadmap-topics li { padding-block: var(--space-sm); }
     .sculpture-orbit { opacity: .68; }
 }
+
+/* Second project and project notes */
+.featured-project + .featured-project { margin-top: var(--space-block); }
+.light-shot { border: 1px solid var(--color-rule); }
+.case .feature-note { margin-top: var(--space-lg); }
+.features strong { color: var(--color-ink); }
+.case p .text-link { display: inline; margin: 0; }
