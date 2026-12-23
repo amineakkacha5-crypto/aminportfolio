@@ -87,6 +87,9 @@ function configureNavigation() {
     if (!entries.length) return;
 
     function highlightSection() {
+        const distance = Math.max(1, root.scrollHeight - window.innerHeight);
+        root.style.setProperty('--reading-progress', Math.min(1, Math.max(0, window.scrollY / distance)));
+
         const atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
         const section = atEnd ? entries.at(-1) :
             entries.findLast(item => item.section.getBoundingClientRect().top <= window.innerHeight * 0.33);
@@ -98,6 +101,9 @@ function configureNavigation() {
     highlightSection();
     window.addEventListener('scroll', highlightSection, { passive: true });
     window.addEventListener('resize', highlightSection);
+    if ('ResizeObserver' in window) {
+        new ResizeObserver(highlightSection).observe(document.querySelector('main'));
+    }
 }
 
 function configureScrollReveal() {
@@ -123,10 +129,75 @@ function configureScrollReveal() {
     });
 }
 
+function configureRoadmap() {
+    const roadmap = document.getElementById('roadmap');
+    if (!roadmap) return;
+    const tablist = roadmap.querySelector('.roadmap-stages');
+    const tabs = Array.from(tablist.querySelectorAll('[data-stage]'));
+    const panels = Array.from(roadmap.querySelectorAll('[data-stage-panel]'));
+    tablist.setAttribute('role', 'tablist');
+    tabs.forEach(tab => tab.setAttribute('role', 'tab'));
+    panels.forEach(panel => {
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('aria-labelledby', 'stage-' + panel.dataset.stagePanel);
+        panel.tabIndex = 0;
+    });
+
+    function selectTab(index, moveFocus = false, animate = true) {
+        const selected = tabs[index];
+        tabs.forEach(tab => {
+            const active = tab === selected;
+            tab.setAttribute('aria-selected', String(active));
+            tab.tabIndex = active ? 0 : -1;
+        });
+        for (const panel of panels) {
+            panel.getAnimations().forEach(animation => animation.cancel());
+            panel.hidden = panel.dataset.stagePanel !== selected.dataset.stage;
+            if (!panel.hidden && animate && !reducedMotion.matches) {
+                panel.animate(
+                    [{ opacity: .45, transform: 'translateY(5px)' }, { opacity: 1, transform: 'translateY(0)' }],
+                    { duration: 260, easing: 'ease-out' }
+                );
+            }
+        }
+        if (moveFocus) selected.focus();
+    }
+
+    tablist.hidden = false;
+    tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => selectTab(index));
+        tab.addEventListener('keydown', event => {
+            const destinations = {
+                ArrowLeft: (index + tabs.length - 1) % tabs.length,
+                ArrowRight: (index + 1) % tabs.length,
+                Home: 0,
+                End: tabs.length - 1
+            };
+            if (!Object.hasOwn(destinations, event.key)) return;
+            event.preventDefault();
+            selectTab(destinations[event.key], true);
+        });
+    });
+    reducedMotion.addEventListener('change', () => {
+        if (reducedMotion.matches) panels.forEach(panel => panel.getAnimations().forEach(animation => animation.cancel()));
+    });
+    selectTab(1, false, false);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const loader = document.querySelector('.page-loader');
     if (loader) {
-        const finish = () => { loader.hidden = true; root.classList.remove('intro-loading'); };
+        const finish = () => {
+            if (loader.hidden) return;
+            const firstVisit = root.classList.contains('intro-loading');
+            loader.hidden = true;
+            root.classList.remove('intro-loading');
+            if (firstVisit && !reducedMotion.matches && !location.hash) {
+                const hero = document.querySelector('.hero');
+                hero.classList.add('hero-entrance');
+                setTimeout(() => hero.classList.remove('hero-entrance'), 1000);
+            }
+        };
         if (root.classList.contains('intro-loading')) {
             loader.addEventListener('animationend', event => { if (event.target === loader) finish(); });
             setTimeout(finish, 800);
@@ -134,5 +205,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     configureTheme();
     configureNavigation();
+    configureRoadmap();
     configureScrollReveal();
 });

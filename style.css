@@ -7,7 +7,7 @@
 /* Hallmark · reworded "first-year software engineering student" to "second-year software engineering student" · the owner is now in the second year */
 /* Hallmark · reworded "my projects" to "MSA Bank ATM Application" · one featured project now carries its own heading */
 /* Hallmark · dropped interactive web interface, get in touch, download your resume, your resume is ready! · the owner retired the portfolio project and the form and print controls provide their own labels */
-/* Hallmark · dismissed 42 · the centred links keep all five portfolio sections one click away and indicate the current section */
+/* Hallmark · dismissed 42 · centred navigation gives direct access to the portfolio sections including the learning roadmap */
 /* Hallmark · dismissed 77 · the résumés are print documents and the case study groups its three topics under the application screenshot */
 /* Hallmark · hero-review: subagent, ship · finish-review: subagent, 1 finding resolved · gap: none */
 @import url("./tokens.css");
@@ -196,7 +196,36 @@ html:not(.js) .tools { display: none; }
     border-radius: 50%;
 }
 .social-links .icon { width: 22px; height: 22px; }
-.sculpture { position: relative; }
+.sculpture {
+    position: relative;
+    isolation: isolate;
+}
+.sculpture::before {
+    content: "";
+    position: absolute;
+    inset: 5%;
+    z-index: -2;
+    pointer-events: none;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, var(--color-hero-light), transparent 72%);
+}
+.sculpture-orbit {
+    position: absolute;
+    z-index: -1;
+    inset: 15% 9%;
+    border: 1px solid var(--color-orbit);
+    border-radius: 50%;
+    transform: translateY(var(--orbit-lift, 0px)) rotate(calc(-24deg + var(--orbit-turn, 0deg))) scaleY(.67);
+    pointer-events: none;
+}
+.sculpture-orbit::after {
+    content: "";
+    position: absolute;
+    inset: -10%;
+    border: 1px solid var(--color-orbit);
+    border-radius: inherit;
+}
+
 .sculpture canvas {
     position: absolute;
     inset: 0;
@@ -586,3 +615,138 @@ li::marker { color: var(--color-accent); }
     #education { padding-block-start: var(--space-3xl); }
 }
 [data-theme="dark"] .tech-icon[src$="/java.svg"] { background: var(--color-logo-paper); border-radius: var(--space-2xs); padding: var(--space-2xs); }
+
+/* Learning roadmap */
+.learning-roadmap { padding-block: var(--section-gap-s); }
+.roadmap-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    gap: var(--gap-columns);
+}
+.roadmap-intro p { margin: 0; max-width: 55ch; }
+.roadmap-stages {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-md);
+    margin-block: var(--space-xl) var(--space-lg);
+}
+.roadmap-stages button {
+    min-height: 58px;
+    border-bottom: 2px solid var(--color-rule);
+    color: var(--color-muted);
+    font-weight: 550;
+    text-align: start;
+    padding: var(--space-sm) 0;
+    position: relative;
+}
+.roadmap-stages button::after {
+    content: "";
+    position: absolute;
+    right: var(--space-xs);
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid currentColor;
+    border-top: 2px solid currentColor;
+    transform: translateY(-50%) rotate(45deg);
+}
+.roadmap-stages button:hover { color: var(--color-accent); }
+.roadmap-stages [aria-selected="true"] {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+}
+.roadmap-stages [aria-selected="true"]::after { transform: translateY(-50%) rotate(135deg); }
+.roadmap-panels {
+    display: grid;
+    gap: var(--space-md);
+}
+.roadmap-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .77fr);
+    gap: var(--space-grid);
+    align-items: center;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-card);
+    background: var(--color-paper-2);
+    color: var(--color-ink);
+    padding: var(--space-grid);
+    min-height: 300px;
+}
+.roadmap-panel h3 {
+    font-size: clamp(2rem, 3.5vw, 3.4rem);
+    margin-top: var(--space-sm);
+}
+.roadmap-panel p { max-width: 48ch; }
+.roadmap-panel .roadmap-status {
+    color: var(--color-accent);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    margin-top: 0;
+}
+.roadmap-topics { list-style: none; padding: 0; margin: 0; }
+.roadmap-topics li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-sm);
+    padding-block: var(--space-md);
+    border-bottom: 1px solid var(--color-rule);
+    color: var(--color-ink);
+}
+.roadmap-topics li:first-child { border-top: 1px solid var(--color-rule); }
+.roadmap-topics li::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid var(--color-accent);
+    border-top: 2px solid var(--color-accent);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+}
+.roadmap-stages[hidden] + .roadmap-panels { margin-top: var(--space-lg); }
+.reading-progress {
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--color-accent);
+    transform: scaleX(var(--reading-progress, 0));
+    transform-origin: left center;
+    pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .hero-entrance .identity > * {
+        animation: hero-arrive 600ms var(--ease-out) both;
+    }
+    .hero-entrance .identity > :nth-child(2) { animation-delay: 50ms; }
+    .hero-entrance .identity > :nth-child(3) { animation-delay: 90ms; }
+    .hero-entrance .identity > :nth-child(4) { animation-delay: 140ms; }
+    .hero-entrance .identity > :nth-child(5) { animation-delay: 200ms; }
+    .hero-entrance .sculpture { animation: sculpture-arrive 800ms var(--ease-out) both; }
+    @keyframes hero-arrive {
+        from { opacity: 0; translate: 0 14px; }
+        to { opacity: 1; translate: 0 0; }
+    }
+    @keyframes sculpture-arrive {
+        from { opacity: .25; scale: .96; }
+        to { opacity: 1; scale: 1; }
+    }
+    .roadmap-stages button::after { transition: transform var(--dur-short) var(--ease-out); }
+}
+@media (max-width: 60rem) {
+    .nav-links { gap: var(--space-md); }
+    .roadmap-panel { padding: var(--space-xl); gap: var(--space-copy); }
+}
+@media (max-width: 46rem) {
+    .roadmap-intro, .roadmap-panel { grid-template-columns: minmax(0, 1fr); }
+    .roadmap-intro { align-items: start; }
+    .learning-roadmap { padding-block: var(--space-grid); }
+    .roadmap-stages { margin-block: var(--space-lg); gap: var(--space-xs); }
+    .roadmap-stages button { text-align: center; font-size: var(--text-sm); min-height: 48px; }
+    .roadmap-stages button::after { display: none; }
+    .roadmap-panel { padding: var(--space-lg); gap: var(--space-lg); }
+    .roadmap-panel h3 { font-size: 2rem; }
+    .roadmap-topics li { padding-block: var(--space-sm); }
+    .sculpture-orbit { opacity: .68; }
+}

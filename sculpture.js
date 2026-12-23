@@ -13,6 +13,8 @@
         animation = 0;
         x = y = targetX = targetY = 0;
         frame.classList.remove('interactive');
+        frame.style.removeProperty('--orbit-turn');
+        frame.style.removeProperty('--orbit-lift');
     }
 
     function animate() {
@@ -24,6 +26,8 @@
             animation = 0;
             if (!targetX && !targetY) return reset();
         }
+        frame.style.setProperty('--orbit-turn', (x * 30).toFixed(2) + 'deg');
+        frame.style.setProperty('--orbit-lift', (y * 28).toFixed(2) + 'px');
         draw(x, y);
     }
 

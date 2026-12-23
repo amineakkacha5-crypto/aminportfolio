@@ -55,6 +55,8 @@
     --color-focus: var(--color-accent);
     --color-accent-ink: #fdfcfe;
     --color-shadow: #34216626;
+    --color-hero-light: #e2dbff;
+    --color-orbit: #bdb0ea55;
     --font-display: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
     --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif;
     --radius-card: 16px;
@@ -80,6 +82,8 @@
     --color-accent: #b5a5ff;
     --color-accent-ink: #17131e;
     --color-shadow: #06030c9c;
+    --color-hero-light: #37265b;
+    --color-orbit: #a595f24d;
     --color-error: #ffaaa1;
     --color-success: #8edcb5;
 }
