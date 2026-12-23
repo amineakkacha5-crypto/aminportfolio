@@ -13,7 +13,7 @@ try {
 }
 
 try {
-    if (localStorage.getItem('theme') === 'dark') root.dataset.theme = 'dark';
+    if (localStorage.getItem('theme') === 'light') root.dataset.theme = 'light';
 } catch {
     // Storage is optional, including when opening a local copy.
 }

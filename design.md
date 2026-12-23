@@ -2,7 +2,7 @@
 
 ## System
 
-Use the light Ribbon palette by default and honor the saved theme. Give work the first section after the introduction. A warm paper background, ink headings and violet accents tie the portfolio, case study and printable résumés together.
+Use the black and blue palette by default and honor the saved theme. Headings use the serif display face; the CV keeps Instrument Sans so it matches the PDF. Give work the first section after the introduction. Deep blue gradients and light blue accents tie the portfolio, case study and printable résumés together.
 
 ## Tokens
 
@@ -20,7 +20,7 @@ Keep the menu and theme controls keyboard accessible. Place visible labels above
 
 ## Motion
 
-Use native scrolling, one-time section reveals and short press feedback. The first home visit plays a brief MAA wordmark animation. Theme changes crossfade when supported. Respect reduced motion. Keep the introduction readable immediately. The knot and fine orbital rings respond to pointer movement, with a static image for touch, reduced motion and browsers without WebGL 2. The learning roadmap uses accessible tabs and shows all stages without scripts.
+Use native scrolling, one-time section reveals and short press feedback. The first home visit plays a brief MAA wordmark animation. Theme changes crossfade when supported. Respect reduced motion. Keep the introduction readable immediately. The knot is drawn with real code, the `reserve()` method from HappyShop. It turns slowly and follows the pointer with its fine orbital rings. It pauses off screen, and a still picture covers reduced motion and browsers without WebGL 2. The learning roadmap uses accessible tabs and shows all stages without scripts.
 
 ## Exports
 
