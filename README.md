@@ -2,7 +2,7 @@
 
 My software engineering portfolio site, built with HTML, CSS and JavaScript.
 
-**Live site:** https://amineakkacha5-crypto.github.io/aminportfolio/
+**Live site:** https://mohammed-amin-akkacha.github.io/aminportfolio/
 
 ## Projects shown
 
