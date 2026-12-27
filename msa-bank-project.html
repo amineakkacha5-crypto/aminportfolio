@@ -5,90 +5,114 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>MSA Bank ATM | Mohammed Amin Akkacha</title>
     <meta name="description" content="A Java ATM simulator with a custom keypad, account management and transaction history.">
+    <meta name="theme-color" content="#0a0a0a">
     <link rel="canonical" href="https://mohammed-amin-akkacha.github.io/aminportfolio/msa-bank-project.html">
     <meta property="og:type" content="website">
     <meta property="og:title" content="MSA Bank ATM | Mohammed Amin Akkacha">
     <meta property="og:description" content="A Java ATM simulator with a custom keypad, account management and transaction history.">
     <meta property="og:url" content="https://mohammed-amin-akkacha.github.io/aminportfolio/msa-bank-project.html">
-    <meta property="og:image" content="https://mohammed-amin-akkacha.github.io/aminportfolio/assets/share.png">
+    <meta property="og:image" content="https://mohammed-amin-akkacha.github.io/aminportfolio/assets/share.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" sizes="64x64" href="assets/icon.png">
+    <link rel="preload" href="assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
     <script src="script.js"></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="navbar">
-        <nav class="container" aria-label="Main navigation">
-            <a class="logo" href="index.html" aria-label="MAA home">MAA<span aria-hidden="true">.</span></a>
-            <ul class="nav-links" id="nav-links">
-                <li><a href="index.html"><svg class="icon arrow-left" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>Back to portfolio</a></li>
+    <header class="site-head">
+        <a class="logo" href="index.html" aria-label="Mohammed Amin Akkacha, home">MAA</a>
+        <button type="button" id="menu-icon" aria-expanded="false" aria-controls="menu"><span class="shut">Menu</span><span class="opened">Close</span></button>
+        <nav class="menu" id="menu" aria-label="Main menu">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="projects.html" aria-current="true">Projects</a></li>
+                <li><a href="index.html#roadmap">Roadmap</a></li>
+                <li><a href="index.html#education">Education</a></li>
+                <li><a href="resume.html">My CV</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
             </ul>
-            <div class="tools">
-                <button type="button" id="theme-toggle" aria-label="Switch to light mode">
-                    <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg>
-                </button>
-                <button type="button" id="menu-icon" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
-                    <svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" /></svg><svg class="icon x" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
-                </button>
-            </div>
         </nav>
+        <div class="top-links">
+            <a href="mailto:amineakkacha5@gmail.com">Mail</a>
+            <a href="https://github.com/mohammed-amin-akkacha" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/mohammed-amin-akkacha-37931838a" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="extra" href="https://instagram.com/amine._.akka" target="_blank" rel="noopener">Instagram</a>
+            <button type="button" class="theme-toggle" aria-label="Switch to light mode"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+        </div>
     </header>
-    <main class="container case" id="main">
-        <section class="case-intro hero pair">
-            <div>
-                <h1>MSA Bank ATM Application</h1>
-                <p class="lead">A Java desktop application that simulates an ATM.</p>
-                <div class="actions">
-                    <a class="btn primary" href="https://github.com/mohammed-amin-akkacha/ATM-GP-AM-SI/tree/main/src/main/java/com/atmbanksimulator" target="_blank" rel="noopener">Java source</a>
-                </div>
+    <main id="main">
+        <section class="page-top case" data-stop="MSA Bank ATM" data-note="An ATM simulator with its own keypad">
+            <a class="screen" href="msa-bank-screenshot.png" target="_blank" rel="noopener" aria-label="Open full-size MSA Bank ATM screenshot"><img class="night" src="msa-bank-screenshot.png" width="1287" height="939" alt="MSA Bank ATM Interface"></a>
+            <div class="hero-text">
+                <h1><span class="row"><span>MSA Bank</span></span> <span class="row second"><span>ATM Application</span></span></h1>
+                <p>A Java desktop application that simulates an ATM.</p>
+                <p class="links"><a class="text-link" href="https://github.com/mohammed-amin-akkacha/ATM-GP-AM-SI/tree/main/src/main/java/com/atmbanksimulator" target="_blank" rel="noopener">Java source</a></p>
             </div>
-            <a class="expand" href="msa-bank-screenshot.png" target="_blank" rel="noopener" aria-label="Open full-size MSA Bank ATM screenshot"><img src="msa-bank-screenshot.png" width="1287" height="939" alt="MSA Bank ATM Interface"></a>
         </section>
-        <section class="case-details chapter">
-            <div class="pair">
+        <div class="chapter rows">
+            <article data-stop="Project overview" data-note="A keypad and a transaction screen">
                 <h2>Project overview</h2>
                 <p>The interface pairs a keypad with a transaction screen. Users can follow each step of a transfer and check the account balance alongside their recent activity.</p>
-            </div>
-            <div class="pair">
+            </article>
+            <article data-stop="What I added" data-note="Six features on top of the starter code">
                 <h2>What I added</h2>
                 <div>
-                <ul class="features">
-                    <li>Account creation and password changes from the keypad</li>
-                    <li>Transfers with a review step before the money moves</li>
-                    <li>Separate current and savings balances</li>
-                    <li>Euro and dollar deposits, converted at fixed rates</li>
-                    <li>Receipts, mini statements and recent activity</li>
-                    <li>Automatic sign-out when nobody is using the ATM</li>
-                </ul>
-                <p class="feature-note">The university starter code could already sign in, deposit, withdraw and show a balance.</p>
+                    <ul class="features">
+                        <li>Account creation and password changes from the keypad</li>
+                        <li>Transfers with a review step before the money moves</li>
+                        <li>Separate current and savings balances</li>
+                        <li>Euro and dollar deposits, converted at fixed rates</li>
+                        <li>Receipts, mini statements and recent activity</li>
+                        <li>Automatic sign-out when nobody is using the ATM</li>
+                    </ul>
+                    <p class="feature-note">The university starter code could already sign in, deposit, withdraw and show a balance.</p>
                 </div>
-            </div>
-            <div class="pair">
+            </article>
+            <article data-stop="Four account types" data-note="Standard, Student, Prime and Saving">
                 <h2>Four account types</h2>
                 <div>
-                <ul class="features">
-                    <li><strong>Standard:</strong> withdraw up to the balance</li>
-                    <li><strong>Student:</strong> withdraw up to £100 a day</li>
-                    <li><strong>Prime:</strong> an overdraft of up to £500</li>
-                    <li><strong>Saving:</strong> a 2% bonus on savings deposits</li>
-                </ul>
-                <p class="feature-note">These are the default rules. Each type extends the standard account class and changes only what is different.</p>
+                    <ul class="features">
+                        <li><strong>Standard:</strong> withdraw up to the balance</li>
+                        <li><strong>Student:</strong> withdraw up to £100 a day</li>
+                        <li><strong>Prime:</strong> an overdraft of up to £500</li>
+                        <li><strong>Saving:</strong> a 2% bonus on savings deposits</li>
+                    </ul>
+                    <p class="feature-note">These are the default rules. Each type extends the standard account class and changes only what is different.</p>
                 </div>
-            </div>
-            <div class="pair">
+            </article>
+            <article data-stop="Technical challenge" data-note="The two halves of a transfer">
                 <h2>Technical challenge</h2>
                 <p>A transfer has two halves: money leaves one account and reaches another. If the deposit fails, my code puts the withdrawn money back, so nothing is lost.</p>
-            </div>
-            <div class="pair">
+            </article>
+            <article data-stop="What I would improve" data-note="How passwords are saved">
                 <h2>What I would improve</h2>
-                <p>Passwords are saved as readable text, so this is a simulator and not a secure login. In <a class="text-link" href="happyshop-project.html">HappyShop</a>, I store salted password hashes instead.</p>
+                <p>Passwords are saved as readable text, so this is a simulator and not a secure login. In <a href="happyshop-project.html">HappyShop</a>, I store salted password hashes instead.</p>
+            </article>
+        </div>
+        <a class="next" href="happyshop-project.html" data-stop="Next project" data-note="HappyShop Click &amp; Collect">
+            <span class="label">Next project</span>
+            <strong class="giant">HappyShop</strong>
+            <span class="photo"><img src="assets/happyshop-customer.png" width="1960" height="1300" alt="" loading="lazy"></span>
+        </a>
+        <section class="chapter contact" data-stop="Contact me" data-note="My email and social links">
+            <h2 class="giant">Contact me</h2>
+            <div class="contact-grid">
+                <p class="lead">Have a software engineering internship or a Java project in mind? I’d like to hear about it.</p>
+                <ul class="ways">
+                    <li><a href="mailto:amineakkacha5@gmail.com">amineakkacha5@gmail.com <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                    <li><a href="https://www.linkedin.com/in/mohammed-amin-akkacha-37931838a" target="_blank" rel="noopener">LinkedIn <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                    <li><a href="https://github.com/mohammed-amin-akkacha" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                    <li><a href="https://instagram.com/amine._.akka" target="_blank" rel="noopener">Instagram <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                </ul>
             </div>
         </section>
     </main>
-    <footer class="container">
+    <footer>
         <p>© 2026 Mohammed Amin Akkacha</p>
     </footer>
 </body>

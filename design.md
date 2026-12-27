@@ -1,27 +1,36 @@
 # Mohammed Amin Akkacha portfolio
 
-## System
+## Look
 
-Use the black and blue palette by default and honor the saved theme. Headings use the serif display face; the CV keeps Instrument Sans so it matches the PDF. Give work the first section after the introduction. Deep blue gradients and light blue accents tie the portfolio, case study and printable résumés together.
+A dark photo portfolio: almost black pages, large white headlines, grey screenshots and light film grain. The light theme has a pale grey page with black text. The first screen of the home page stays dark in both themes, because of the photo. The page remembers the chosen theme.
 
-## Tokens
+- Large capital headlines in Bebas Neue.
+- Figtree for paragraphs, buttons and menus.
+- Instrument Sans on the CV, so the page matches the PDF.
+- Screenshots are grey and turn to colour on hover. On touch screens they turn to colour near the middle of the screen.
+- Thin lines between parts instead of boxes.
 
-Use tokens.css as the source of truth. The desktop container is 1352px including the gutters. Use the shared scale and the same left edge for the wordmark, introduction and section headings.
+`tokens.css` holds the colours, sizes, spaces and the strength of the grain. Change them there first.
 
-- Instrument Sans for headings and the MAA wordmark
-- Figtree for paragraphs, controls and captions
-- Violet for navigation, focus and the parametric curve
-- Ink for the primary action, an outlined pill for the secondary action
-- Hairline dividers between sections and rounded corners on project images
+## Parts
 
-## Controls
+- **First screen:** the photo with the name beside it. A soft lamp follows the mouse. On phones and upright tablets the photo is above the name.
+- **Menu:** on the right edge of wide screens, and hidden while the page moves. Smaller screens have a Menu button.
+- **About me:** an arch with a branch for every language. Tablets show the branches on one side. On phones the arch grows a trunk with the languages on it.
+- **Slide bar:** 35 lines on the left edge show the place on the page. Hover to see the section names, click to go there, or drag to slide. The arrow keys work too. On phones and tablets it appears on the right edge while the page moves, and only the long line can be dragged.
+- **Project pages:** a tilted screenshot next to the title. It opens at full size.
 
-Keep the menu and theme controls keyboard accessible. Place visible labels above contact fields. Preserve standard links, form submission and printing with JavaScript disabled where possible.
+To add a section to the slide bar, give it `data-stop` (its name) and `data-note` (one short line).
 
-## Motion
+To change the photo, replace `assets/portrait.webp`. An upright photo with a black background and the face in the upper third fits best. If its size is different, change `width` and `height` in `index.html` and `aspect-ratio` under `.hero-photo` in `style.css`.
 
-Use native scrolling, one-time section reveals and short press feedback. The first home visit plays a brief MAA wordmark animation. Theme changes crossfade when supported. Respect reduced motion. Keep the introduction readable immediately. The knot is drawn with real code, the `reserve()` method from HappyShop. It turns slowly and follows the pointer with its fine orbital rings. It pauses off screen, and a still picture covers reduced motion and browsers without WebGL 2. The learning roadmap uses accessible tabs and shows all stages without scripts.
+## Screen sizes
 
-## Exports
+- Up to 40rem: phones, one column.
+- Up to 62rem: tablets, Menu button, slide bar on the right.
+- Up to 76rem: small laptops, language tree on one side of the arch.
+- Upright windows: photo above, name below.
 
-The HTML pages import style.css, which loads tokens.css and base.css. The project uses local WOFF2 files and inline Lucide icons. Print styles set dark ink on paper and hide screen controls.
+## Rules to keep
+
+Every page works without JavaScript and with a keyboard. Movement stops when the visitor asks for reduced motion. The name never covers the face. Labels stay visible above the contact fields. The CV prints on one page, black on white.

@@ -1,91 +1,102 @@
-:root {
-    color-scheme: light;
-    --space-3xs: 2px;
-    --space-2xs: 4px;
-    --space-xs: 8px;
-    --space-sm: 12px;
-    --space-md: 16px;
-    --space-lg: 24px;
-    --space-xl: 40px;
-    --space-2xl: 64px;
-    --space-3xl: 96px;
-    --space-4xl: 144px;
-    --text-xs: 0.8125rem;
-    --text-sm: 0.875rem;
-    --text-md: 1rem;
-    --text-lg: 1.25rem;
-    --text-xl: 1.5625rem;
-    --text-2xl: 1.953rem;
-    --text-3xl: 2.441rem;
-    --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem);
-    --text-display: clamp(3rem, 6.9vw, 6.4rem);
-    --text-section: clamp(2.25rem, 2.7vw + 1.1rem, 3.9rem);
-    --text-title: clamp(1.4rem, 0.8vw + 1rem, 1.85rem);
-    --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
-    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
-    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-    --dur-micro: 120ms;
-    --dur-short: 220ms;
-    --dur-long: 420ms;
-    --color-error: oklch(52% 0.19 27);
-    --color-success: oklch(50% 0.12 150);
-    --container: 1352px;
-    --gutter: 64px;
-    --gap-columns: 32px;
-    --section-gap-s: 120px;
-    --section-gap: 144px;
-    --section-gap-l: 176px;
-    --z-base: 1;
-    --z-raised: 10;
-    --z-dropdown: 100;
-    --z-sticky: 200;
-    --z-sticky-nav: 300;
-    --z-modal: 400;
-    --z-toast: 500;
-    --z-tooltip: 600;
-    --color-logo-paper: #f6f9fd;
-    --color-paper: #f6f9fd;
-    --color-paper-2: #e9f0f9;
-    --color-ink: #0b1524;
-    --color-muted: #49566a;
-    --color-rule: #cfdae8;
-    --color-edge: #73839a;
-    --color-accent: #2b5f9f;
-    --color-arch-top: #1f3d66;
-    --color-arch-bottom: #3f6ea6;
-    --color-arch-ink: #f7faff;
-    --color-focus: var(--color-accent);
-    --color-accent-ink: #f7faff;
-    --color-shadow: #16305526;
-    --color-orbit: #7fa5d655;
-    --font-display: "Times New Roman", Times, "Liberation Serif", serif;
-    --font-label: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
-    --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif;
-    --radius-card: 16px;
-    --radius-part: 10px;
-    --radius-pill: 999px;
-    --tracking-display: -0.035em;
-    --display-weight: 400;
-    --nav-height: 84px;
-    --space-button: 22px;
-    --space-copy: 32px;
-    --space-block: 80px;
-    --space-grid: 48px;
+/* A dark room. The photo keeps it in light mode, and so do the links on top of it. */
+:root,
+.hero,
+.on-photo .site-head {
+    --color-paper: #0a0a0a;
+    --color-ink: #fafafa;
+    --color-text: #d3d4d6;
+    --color-muted: #9b9da1;
+    --color-line: #2c2d30;
+    --shade: 10 10 10;
 }
 
-:root[data-theme="dark"] {
+:root {
     color-scheme: dark;
-    --color-paper: #060709;
-    --color-paper-2: #0e141d;
-    --color-ink: #f4f7fc;
-    --color-muted: #b0bac9;
-    --color-rule: #222a36;
-    --color-edge: #77859a;
-    --color-accent: #8db5ec;
-    --color-accent-ink: #07101c;
-    --color-shadow: #0000009c;
-    --color-orbit: #8db5ec4d;
-    --color-error: #ffaaa1;
-    --color-success: #8edcb5;
+    --color-paper-2: #0f0f0f;
+    --color-tick: #5e5e5e;
+    --color-error: #ff9c93;
+
+    /* The arch is lit from above */
+    --arch-top: #ffffff;
+    --arch-bottom: #b4b4b4;
+    --arch-ink: #0a0a0a;
+    --arch-text: #262626;
+
+    /* Pictures are black and white until you point at them */
+    --photo: grayscale(1) contrast(1.06) brightness(0.8);
+    --negative: none;
+    --grain: 0.065;
+
+    /* Lettering */
+    --font-display: "Bebas Neue", "Bebas Stand-in", "Bebas Stand-in 2", sans-serif;
+    --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif;
+    --font-cv: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+    --text-giant: clamp(4.75rem, 13.4vw, 16rem);
+    --text-section: clamp(3.75rem, 8.9vw, 10.5rem);
+    --text-title: clamp(1.5rem, 2.1vw, 2.25rem);
+    --text-lead: clamp(1.1875rem, 0.6vw + 1rem, 1.5rem);
+    --text-body: clamp(1.0625rem, 0.2vw + 1rem, 1.1875rem);
+    --text-small: 0.9375rem;
+    --text-label: 0.875rem;
+
+    /* Space */
+    --space-xs: 8px;
+    --space-sm: 14px;
+    --space-md: 22px;
+    --space-lg: 36px;
+    --space-xl: 64px;
+    --space-2xl: 96px;
+    --space-section: clamp(92px, 11.5vw, 210px);
+    --gutter: 22px;
+    --edge: 40px;
+    --rail: 76px;
+    --side: clamp(128px, 11vw, 190px);
+
+    /* Movement */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* Layers */
+    --z-bar: 200;
+    --z-head: 300;
+    --z-grain: 350;
+    --z-top: 400;
+}
+
+/* Light mode is the negative of the film. */
+:root[data-theme="light"] {
+    color-scheme: light;
+    --color-paper: #f5f5f4;
+    --color-paper-2: #efefee;
+    --color-ink: #0a0a0a;
+    --color-text: #2b2b2c;
+    --color-muted: #5c5d60;
+    --color-line: #cfcfcd;
+    --color-tick: #bdbdbd;
+    --color-error: #b3170d;
+    --shade: 245 245 244;
+    --arch-top: #000000;
+    --arch-bottom: #4a4a4a;
+    --arch-ink: #fafafa;
+    --arch-text: #e2e2e2;
+    --photo: grayscale(1) contrast(1.02);
+    --negative: invert(1);
+    --grain: 0.05;
+}
+
+/* Below this width the slide bar moves to the right edge and the menu folds up. */
+@media (max-width: 62rem) {
+    :root {
+        --rail: 0px;
+        --side: 22px;
+        --edge: 22px;
+    }
+}
+@media (max-width: 40rem) {
+    :root {
+        --gutter: 18px;
+        --side: 18px;
+        --edge: 18px;
+        --space-xl: 48px;
+        --space-2xl: 64px;
+    }
 }

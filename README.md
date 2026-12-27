@@ -24,11 +24,12 @@ Then open http://localhost:8000.
 | File | Purpose |
 | --- | --- |
 | `index.html` | Home page |
-| `happyshop-project.html`, `msa-bank-project.html` | Project pages |
+| `projects.html` | All projects |
+| `happyshop-project.html`, `msa-bank-project.html` | One page for each project |
 | `resume.html` | Online CV |
 | `tokens.css`, `base.css`, `style.css` | Design tokens and styles |
-| `script.js` | Page interactions |
-| `sculpture.js` | Animated knot on the home page |
+| `script.js` | Menu, slide bar, theme and small movements |
+| `assets/portrait.webp` | Photo on the first screen |
 | `design.md` | Design notes |
 
 Licences for the fonts and icons are in `assets/`.
