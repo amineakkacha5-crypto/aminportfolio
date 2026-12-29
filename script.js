@@ -3,7 +3,7 @@ root.classList.add('js');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const homePage = location.pathname.endsWith('/') || location.pathname.endsWith('/index.html');
-if (homePage) root.classList.add('on-photo');
+if (homePage) root.classList.add('on-photo', 'menu-on-photo');
 
 try {
     if (homePage && !location.hash && !reducedMotion.matches && !sessionStorage.getItem('maa-intro')) {
@@ -53,58 +53,22 @@ function configureTheme() {
 }
 
 function configureNavigation() {
-    const header = document.querySelector('.site-head');
-    const button = document.getElementById('menu-icon');
-    const menu = document.getElementById('menu');
-
-    function showMenu(open) {
-        button.setAttribute('aria-expanded', String(open));
-        menu.classList.toggle('open', open);
-        root.classList.toggle('menu-open', open);
-    }
-
-    button.addEventListener('click', () => {
-        const open = !menu.classList.contains('open');
-        showMenu(open);
-        if (open) menu.querySelector('a').focus({ focusVisible: false });
-    });
-    header.addEventListener('click', event => {
-        if (event.target.closest('a')) showMenu(false);
-    });
-    document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && menu.classList.contains('open')) {
-            showMenu(false);
-            button.focus();
-        }
-    });
-    for (const event of ['focusin', 'pointerdown']) {
-        document.addEventListener(event, e => {
-            if (menu.classList.contains('open') && !header.contains(e.target)) showMenu(false);
-        });
-    }
-    matchMedia('(max-width: 62rem)').addEventListener('change', () => showMenu(false));
-
-    // On wide screens the menu steps aside while the page moves.
-    let still = 0;
-    window.addEventListener('scroll', () => {
-        root.classList.add('moving');
-        clearTimeout(still);
-        still = setTimeout(() => root.classList.remove('moving'), 260);
-    }, { passive: true });
-
     const photo = document.querySelector('.hero');
+    const menu = document.querySelector('.menu');
     const entries = Array.from(menu.querySelectorAll('a'), link => ({
         link, section: document.getElementById(link.dataset.at ?? link.hash.slice(1))
     })).filter(entry => entry.section);
     onScroll(() => {
         root.classList.toggle('scrolled', window.scrollY > 24);
         if (!photo) return;
-        root.classList.toggle('on-photo', photo.getBoundingClientRect().bottom > 48);
+        const edge = photo.getBoundingClientRect().bottom;
+        root.classList.toggle('on-photo', edge > 48);
+        root.classList.toggle('menu-on-photo', edge > menu.getBoundingClientRect().bottom);
         const current = sectionAt(entries.map(entry => entry.section), window.scrollY);
         for (const { link, section } of entries) {
             const here = section === current;
             link.classList.toggle('current', here);
-            // Projects and My CV open another page, so only the line under them shows the place.
+            // Projects and My CV open another page, so they only light up here.
             if (here && link.hash) link.setAttribute('aria-current', 'location');
             else link.removeAttribute('aria-current');
         }
@@ -362,6 +326,7 @@ function configureRoadmap() {
 
     function selectTab(index, moveFocus = false, animate = true) {
         const selected = tabs[index];
+        tablist.style.setProperty('--stage', index);
         tabs.forEach(tab => {
             const active = tab === selected;
             tab.setAttribute('aria-selected', String(active));

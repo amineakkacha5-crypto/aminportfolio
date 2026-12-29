@@ -1,4 +1,4 @@
-/* A dark room. The photo keeps it in light mode, and so do the links on top of it. */
+/* A dark room. The photo keeps it in light mode, and so do the menus on top of it. */
 :root,
 .hero,
 .on-photo .site-head {
@@ -8,6 +8,18 @@
     --color-muted: #9b9da1;
     --color-line: #2c2d30;
     --shade: 10 10 10;
+
+    /* The main button */
+    --main: #fff;
+    --on-main: #000;
+
+    /* Glass, its bright edge, and the place you are at */
+    --glass: rgb(38 38 42 / 0.56);
+    --glass-bar: rgb(34 34 37 / 0.66);
+    --rim: rgb(255 255 255 / 0.6);
+    --rim-soft: rgb(255 255 255 / 0.11);
+    --chosen: rgb(255 255 255 / 0.15);
+    --cut: #48484b;
 }
 
 :root {
@@ -15,6 +27,12 @@
     --color-paper-2: #0f0f0f;
     --color-tick: #5e5e5e;
     --color-error: #ff9c93;
+
+    /* Quiet buttons and fields, grouped lists, and the sliding switch */
+    --fill: rgb(120 120 128 / 0.26);
+    --cell: #1c1c1e;
+    --cell-line: rgb(84 84 88 / 0.65);
+    --knob: #636366;
 
     /* The arch is lit from above */
     --arch-top: #ffffff;
@@ -48,12 +66,12 @@
     --space-2xl: 96px;
     --space-section: clamp(92px, 11.5vw, 210px);
     --gutter: 22px;
-    --edge: 40px;
     --rail: 76px;
-    --side: clamp(128px, 11vw, 190px);
+    --side: clamp(176px, 12.4vw, 204px);
 
     /* Movement */
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-slide: cubic-bezier(0.32, 0.72, 0, 1);
 
     /* Layers */
     --z-bar: 200;
@@ -62,8 +80,10 @@
     --z-top: 400;
 }
 
-/* Light mode is the negative of the film. */
-:root[data-theme="light"] {
+/* Light mode is the negative of the film. The menu is at the bottom of the screen, so it leaves the photo first. */
+:root[data-theme="light"],
+[data-theme="light"]:not(.menu-on-photo) .menu,
+[data-theme="light"]:not(.menu-on-photo) .site-head::after {
     color-scheme: light;
     --color-paper: #f5f5f4;
     --color-paper-2: #efefee;
@@ -74,6 +94,18 @@
     --color-tick: #bdbdbd;
     --color-error: #b3170d;
     --shade: 245 245 244;
+    --main: #000;
+    --on-main: #fff;
+    --glass: rgb(255 255 255 / 0.58);
+    --glass-bar: rgb(255 255 255 / 0.66);
+    --rim: rgb(255 255 255 / 0.95);
+    --rim-soft: rgb(0 0 0 / 0.09);
+    --chosen: rgb(120 120 128 / 0.2);
+    --cut: #e4e4e6;
+    --fill: rgb(120 120 128 / 0.15);
+    --cell: #fff;
+    --cell-line: rgb(60 60 67 / 0.2);
+    --knob: #fff;
     --arch-top: #000000;
     --arch-bottom: #4a4a4a;
     --arch-ink: #fafafa;
@@ -83,20 +115,34 @@
     --grain: 0.05;
 }
 
-/* Below this width the slide bar moves to the right edge and the menu folds up. */
+/* Below this width the slide bar moves to the right edge and the menu becomes a tab bar at the bottom. */
 @media (max-width: 62rem) {
     :root {
         --rail: 0px;
         --side: 22px;
-        --edge: 22px;
     }
 }
 @media (max-width: 40rem) {
     :root {
         --gutter: 18px;
         --side: 18px;
-        --edge: 18px;
         --space-xl: 48px;
         --space-2xl: 64px;
     }
+}
+
+/* The visitor's own settings come first: solid menus, or stronger edges. */
+@media (prefers-reduced-transparency: reduce) {
+    :root,
+    .hero,
+    .on-photo .site-head { --glass: #1c1c1e; --glass-bar: #1c1c1e; }
+    :root[data-theme="light"],
+    [data-theme="light"]:not(.menu-on-photo) .menu { --glass: #fff; --glass-bar: #fff; }
+}
+@media (prefers-contrast: more) {
+    :root,
+    .hero,
+    .on-photo .site-head { --rim: #fff; --rim-soft: rgb(255 255 255 / 0.5); }
+    :root[data-theme="light"],
+    [data-theme="light"]:not(.menu-on-photo) .menu { --rim: #000; --rim-soft: rgb(0 0 0 / 0.5); }
 }

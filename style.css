@@ -37,6 +37,11 @@
     html { scroll-behavior: smooth; }
 }
 
+/* Whatever you jump to or reach with the Tab key stays clear of the menus. Whole sections bring their own space. */
+html { scroll-padding: 76px 0 24px; }
+main > [data-stop] { scroll-margin-top: -76px; }
+@media (max-width: 62rem) { html { scroll-padding-bottom: 100px; } }
+
 /* ---------- Pieces used on every page ---------- */
 
 /* Film grain over everything */
@@ -73,26 +78,29 @@ body::after {
     border-top: 1px solid var(--color-muted);
 }
 
-/* Text links: the line under them draws itself again when you point at them */
-.text-link {
-    display: inline-block;
-    padding-block: 12px;
-    background: linear-gradient(currentColor, currentColor) 0 calc(100% - 9px) / 100% 1px no-repeat;
-    font-size: var(--text-lead);
-    line-height: 1.3;
-    text-align: left;
+/* Buttons: one main button on each screen, and the others stay quiet. All of them press in. */
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 0 24px;
+    border-radius: 99px;
+    background-color: var(--fill);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
     text-decoration: none;
+    transition: scale 0.15s, opacity 0.15s;
 }
-.links { display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 5.2vw, 36px); }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .text-link:hover { animation: redraw 0.7s var(--ease-out); }
-    @keyframes redraw {
-        0% { background-size: 100% 1px; background-position: 100% calc(100% - 9px); }
-        40% { background-size: 0 1px; background-position: 100% calc(100% - 9px); }
-        41% { background-size: 0 1px; background-position: 0 calc(100% - 9px); }
-        100% { background-size: 100% 1px; background-position: 0 calc(100% - 9px); }
-    }
+.button.main { background-color: var(--main); color: var(--on-main); }
+@media (hover: hover) {
+    .button:not(.main):hover { background-image: linear-gradient(var(--chosen), var(--chosen)); }
+    .button.main:hover { opacity: 0.88; }
 }
+.button:active { scale: 0.97; opacity: 0.85; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
 
 .icon {
     width: 20px;
@@ -110,6 +118,7 @@ body::after {
     display: block;
     position: relative;
     overflow: hidden;
+    border-radius: clamp(14px, 1.6vw, 24px);
     background: var(--color-line);
 }
 /* A thin edge, so a white screenshot still ends somewhere on a white page */
@@ -118,6 +127,7 @@ body::after {
     position: absolute;
     inset: 0;
     border: 1px solid var(--color-line);
+    border-radius: inherit;
     pointer-events: none;
 }
 .photo img {
@@ -143,22 +153,55 @@ body::after {
 }
 .skip-link:focus { transform: none; }
 
+/* ---------- Glass: the menus and the quiet buttons on the photo, never the content ---------- */
+
+.menu,
+.top-links,
+.hero .button:not(.main) {
+    background-color: var(--glass);
+    -webkit-backdrop-filter: blur(20px) saturate(1.8);
+    backdrop-filter: blur(20px) saturate(1.8);
+    box-shadow: 0 10px 32px rgb(0 0 0 / 0.24), inset 0 0 0 0.5px var(--rim-soft), inset 0 0 16px rgb(255 255 255 / 0.05);
+}
+/* The bright edge, where light catches the glass */
+.menu::before,
+.top-links::before,
+.hero .button:not(.main)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(150deg, var(--rim), var(--rim-soft) 34%, var(--rim-soft) 64%, var(--rim) 118%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+}
+@media (prefers-reduced-transparency: reduce) {
+    .menu, .top-links, .hero .button:not(.main), .site-head::before { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
 /* ---------- Menu and links at the edges of the screen ---------- */
 
 .site-head {
+    color: var(--color-ink);
     font-size: var(--text-small);
     font-weight: 500;
     line-height: 1.4;
-    color: var(--color-ink);
 }
-/* The page fades out under the links at the top. */
+/* The page turns soft and dark before it slides under the links at the top. */
 .site-head::before {
     content: "";
     position: fixed;
     z-index: var(--z-head);
     inset: 0 0 auto;
-    height: 120px;
-    background: linear-gradient(rgb(var(--shade) / 0.96) 52%, rgb(var(--shade) / 0));
+    height: 104px;
+    background: linear-gradient(rgb(var(--shade) / 0.85), rgb(var(--shade) / 0));
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
+    -webkit-mask: linear-gradient(#000 40%, transparent);
+    mask: linear-gradient(#000 40%, transparent);
     opacity: 0;
     transition: opacity 0.4s;
     pointer-events: none;
@@ -176,107 +219,121 @@ body::after {
 }
 /* The big name is on the photo, so the small one waits. */
 .on-photo .logo { opacity: 0; visibility: hidden; }
+
+.menu,
 .top-links {
     position: fixed;
     z-index: var(--z-head);
-    top: 26px;
-    right: var(--edge);
+    right: 22px;
+    color: var(--color-ink);
+    transition: background-color 0.3s, color 0.3s;
+}
+.top-links {
+    top: 22px;
     display: flex;
     align-items: center;
-    gap: 24px;
+    height: 46px;
+    padding: 0 5px 0 7px;
+    border-radius: 99px;
 }
 .menu {
-    position: fixed;
-    z-index: var(--z-head);
-    right: var(--edge);
-    bottom: 32px;
-    text-align: right;
+    bottom: 22px;
+    width: 142px;
+    padding: 6px;
+    border-radius: 26px;
 }
-:is(.top-links, .menu) a {
-    position: relative;
-    display: inline-block;
-    padding-block: 9px;
-    text-decoration: none;
+.menu ul { display: grid; gap: 1px; }
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 20px;
 }
-:is(.top-links, .menu) a::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 6px;
-    height: 1px;
-    background: currentColor;
-    transform: scaleX(0);
-    transform-origin: 100% 50%;
-    transition: transform 0.5s var(--ease-out);
-}
-.menu :is([aria-current], .current)::after { transform: none; }
-@media (hover: hover) {
-    :is(.top-links, .menu) a:hover::after { transform: none; transform-origin: 0 50%; }
-}
+.top-links a { padding: 0 12px; border-radius: 99px; line-height: 2.25rem; }
 .theme-toggle {
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
-    margin-right: -10px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
 }
+:is(.menu, .theme-toggle) .icon { width: 18px; height: 18px; }
+.menu .icon { stroke-width: 1.9; }
+:is(.menu, .top-links) :is(a, button) { text-decoration: none; transition: background-color 0.2s, scale 0.15s; }
+:is(.menu, .top-links) :is(a, button):active { scale: 0.96; }
+:is(.menu, .top-links) :focus-visible { outline-offset: -2px; }
+@media (hover: hover) {
+    :is(.menu, .top-links) :is(a, button):hover { background-color: var(--fill); }
+}
+/* The place you are at has a filled icon. The lines inside it (.cut) stay open. */
+.menu a:is([aria-current], .current) { background-color: var(--chosen); }
+.menu :is([aria-current], .current) .icon { fill: currentColor; }
+.menu :is([aria-current], .current) .cut { fill: none; stroke: var(--cut); }
 [data-theme="dark"] .moon, html:not([data-theme="dark"]) .sun,
-[aria-expanded="true"] .shut, [aria-expanded="false"] .opened,
-html:not(.js) .theme-toggle, #menu-icon { display: none; }
+html:not(.js) .theme-toggle { display: none; }
 
-@media (min-width: 62.01rem) {
-    /* Always the opposite of what is behind it, so it can be read on the photo and on a light page. */
-    .menu { color: #fff; mix-blend-mode: difference; transition: opacity 0.5s, translate 0.5s var(--ease-out); }
-    /* The menu steps aside while the page moves and comes back when it stops. */
-    .moving .menu:not(:hover, :focus-within) { opacity: 0; translate: 14px 0; }
-}
 @media (max-width: 62rem) {
+    /* Phones and tablets: the links stay at the top, and the menu becomes a tab bar at the bottom. */
     .site-head {
         position: fixed;
         z-index: var(--z-head);
         inset: 0 0 auto;
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        min-height: 68px;
-        padding: 0 var(--edge);
+        justify-content: flex-end;
+        min-height: 72px;
+        padding: 0 14px;
+        pointer-events: none;
     }
-    .site-head::before { z-index: -1; height: 88px; }
+    .menu, .top-links { pointer-events: auto; }
     .logo { display: none; }
-    .top-links { position: static; gap: 0; }
-    .top-links a { min-width: 44px; padding: 12px 8px; text-align: center; }
-    .top-links a::after { inset: auto 8px 9px; }
-    .theme-toggle { width: 44px; height: 44px; margin-right: -12px; }
-    .js #menu-icon {
-        display: block;
-        min-width: 48px;
-        min-height: 44px;
-        text-align: left;
+    .top-links { position: relative; inset: auto; padding-right: 3px; }
+    .top-links a { min-width: 44px; padding: 0 11px; line-height: 2.75rem; text-align: center; }
+    .theme-toggle { width: 44px; height: 44px; }
+    .menu {
+        inset: auto 0 14px;
+        width: fit-content;
+        max-width: calc(100vw - 20px);
+        margin-inline: auto;
+        padding: 4px;
+        border-radius: 34px;
+        background-color: var(--glass-bar);
     }
-    .js .menu {
-        inset: 0;
+    .menu ul { display: flex; gap: 0; }
+    /* On very small phones all the tabs give up the same space. */
+    .menu li { width: 68px; min-width: 0; }
+    .menu a {
+        display: grid;
+        justify-items: center;
+        align-content: center;
+        gap: 3px;
+        min-height: 54px;
+        padding: 3px 2px 2px;
+        border-radius: 30px;
+        font: 600 0.6875rem/1.15 var(--font-body);
+    }
+    .menu .icon { width: 23px; height: 23px; }
+    .site-head::before { z-index: -1; }
+    /* The page fades out under the tab bar as well. */
+    .site-head::after {
+        content: "";
+        position: fixed;
         z-index: -1;
-        display: none;
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        padding: 96px var(--edge) 40px;
-        background: var(--color-paper);
-        text-align: left;
+        inset: auto 0 0;
+        height: 86px;
+        background: linear-gradient(transparent, rgb(var(--shade) / 0.85));
+        pointer-events: none;
     }
-    .js .menu.open { display: flex; }
-    .menu ul { margin-block: auto; }
-    .js .menu a {
-        padding-block: 0;
-        font: 400 clamp(2.75rem, min(15vw, 10.4svh), 5.5rem)/1.04 var(--font-display);
-        letter-spacing: -0.015em;
-    }
-    .js .menu a::after { inset-block-end: 0.06em; height: 3px; }
-    .menu-open { overflow: hidden; }
-    html:not(.js) .site-head { position: static; flex-wrap: wrap; }
-    html:not(.js) .menu { position: static; }
-    html:not(.js) .menu ul { display: flex; flex-wrap: wrap; gap: 0 18px; }
 }
 @media (max-width: 40rem) {
     .top-links .extra { display: none; }
+    /* Five tabs fit on a phone. About belongs to Home there, and Education to Roadmap. */
+    .menu li:is(:nth-child(2), :nth-child(5)) { display: none; }
+    .menu li:is(:first-child, :nth-child(4)):has(+ li .current) a { background-color: var(--chosen); }
+    .menu li:is(:first-child, :nth-child(4)):has(+ li .current) .icon { fill: currentColor; }
+    .menu li:is(:first-child, :nth-child(4)):has(+ li .current) .cut { fill: none; stroke: var(--cut); }
 }
 
 /* ---------- First screen ---------- */
@@ -303,7 +360,7 @@ html:not(.js) .theme-toggle, #menu-icon { display: none; }
 .hero-text p { max-width: 27em; color: var(--color-text); }
 .hero-text > p { margin-top: clamp(20px, 3.4svh, 34px); }
 .hero-text > .links { max-width: none; margin-top: clamp(6px, 1.6svh, 18px); color: var(--color-ink); }
-.hero-text .text-link { font-size: var(--text-body); }
+.hero .button { position: relative; }
 
 .hero-photo {
     position: absolute;
@@ -341,8 +398,9 @@ html:not(.js) .theme-toggle, #menu-icon { display: none; }
 
 @media (max-aspect-ratio: 1/1) {
     /* Upright screens: the photo above, the name over the lower half. */
-    .hero { align-items: end; padding-top: 68px; }
-    .hero h1 { font-size: min(26.4vw, 17svh); }
+    .hero { align-items: end; padding-top: 68px; padding-bottom: clamp(90px, 12.6svh, 106px); }
+    /* The last size keeps the name below the chin on short screens. */
+    .hero h1 { font-size: min(26.4vw, 14.2svh, 23.8svh - 83px); }
     .hero-photo { top: -3svh; right: auto; left: 50%; height: min(94svh, 205vw); translate: -50% 0; }
     /* The dark veil starts just above the name, whatever the size of the screen. */
     .hero .hero-text::before {
@@ -355,10 +413,16 @@ html:not(.js) .theme-toggle, #menu-icon { display: none; }
     .lamp { background: radial-gradient(62% 40% at 42% 25%, transparent 14%, rgb(10 10 10 / 0.34) 58%, rgb(10 10 10 / 0.72)); }
 }
 
-@media (max-aspect-ratio: 1/1) and (max-height: 42rem) {
-    /* Small phones: a smaller name, so it stays below the face. */
-    .hero { padding-bottom: 26px; }
-    .hero h1 { font-size: min(26.4vw, 14svh); }
+@media (max-width: 62rem) and (max-height: 30rem) and (min-aspect-ratio: 1/1) {
+    /* Phones on their side: the whole name stays above the tab bar. */
+    .hero { align-items: start; padding-top: 80px; }
+    .hero h1 { font-size: 21svh; }
+}
+@media (max-width: 40rem) {
+    /* Projects is a tab on phones, so the two other buttons share the row. */
+    .hero .links { display: grid; grid-template-columns: 1fr 1fr; }
+    .hero .button { padding: 0 12px; }
+    .hero .button:nth-child(3) { display: none; }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -513,6 +577,7 @@ html:not(.js) .theme-toggle, #menu-icon { display: none; }
 [data-theme="light"] .arch::after { filter: none; opacity: 0.1; }
 .arch h2 { margin-left: -0.02em; font-size: clamp(4.25rem, 6.3vw, 7.5rem); white-space: nowrap; }
 .arch p { margin: var(--space-md) 0 var(--space-sm); color: var(--arch-text); }
+.arch .button { background-color: var(--arch-ink); color: var(--arch-top); }
 .branches {
     grid-area: 1 / 3;
     display: flex;
@@ -698,35 +763,42 @@ html:not(.js) .theme-toggle, #menu-icon { display: none; }
 
 /* Learning roadmap */
 .chapter > h2 + p, .roadmap-top p { max-width: 34em; margin-top: var(--space-lg); color: var(--color-text); font-size: var(--text-lead); line-height: 1.45; }
+/* Three equal choices in one control. The light part slides to the chosen one. */
 .roadmap-stages {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 clamp(22px, 4vw, 68px);
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: min(100%, 31rem);
     margin-top: var(--space-xl);
-    border-bottom: 1px solid var(--color-line);
+    padding: 3px;
+    border-radius: 99px;
+    background: var(--fill);
+}
+.roadmap-stages::before {
+    content: "";
+    position: absolute;
+    inset: 3px auto 3px 3px;
+    width: calc((100% - 6px) / 3);
+    border-radius: 99px;
+    background: var(--knob);
+    box-shadow: 0 3px 8px rgb(0 0 0 / 0.16), 0 1px 1px rgb(0 0 0 / 0.08);
+    translate: calc(var(--stage, 0) * 100%) 0;
+    transition: translate 0.4s var(--ease-slide);
 }
 .roadmap-stages button {
     position: relative;
-    min-height: 56px;
-    padding: 12px 0 10px;
-    color: var(--color-muted);
-    font: 400 clamp(1.75rem, 3.1vw, 3.375rem)/1 var(--font-display);
-    text-transform: uppercase;
+    min-height: 44px;
+    padding: 0 6px;
+    border-radius: 99px;
+    color: var(--color-text);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.1;
     transition: color 0.3s;
 }
-.roadmap-stages button::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 -1px;
-    height: 2px;
-    background: var(--color-ink);
-    transform: scaleX(0);
-    transform-origin: 0 50%;
-    transition: transform 0.6s var(--ease-out);
-}
 .roadmap-stages [aria-selected="true"] { color: var(--color-ink); }
-.roadmap-stages [aria-selected="true"]::after { transform: none; }
 @media (hover: hover) { .roadmap-stages button:hover { color: var(--color-ink); } }
+@media (max-width: 40rem) { .roadmap-stages button { padding: 0 2px; font-size: clamp(0.8125rem, 3.95vw, 1rem); } }
 .roadmap-panels { display: grid; gap: var(--space-xl); }
 .roadmap-panel {
     display: grid;
@@ -744,8 +816,18 @@ html:not(.js) .theme-toggle, #menu-icon { display: none; }
     text-wrap: balance;
 }
 .roadmap-panel h3 + p { max-width: 38ch; color: var(--color-text); }
-.roadmap-topics { border-top: 1px solid var(--color-line); }
-.roadmap-topics li { padding: clamp(15px, 1.5vw, 24px) 0; border-bottom: 1px solid var(--color-line); font-size: var(--text-title); font-weight: 300; line-height: 1.25; }
+/* Grouped lists: round corners, with thin lines between the rows */
+.roadmap-topics, .ways { border-radius: 22px; background: var(--cell); overflow: clip; }
+:is(.roadmap-topics, .ways) li { position: relative; }
+:is(.roadmap-topics, .ways) li + li::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto 20px;
+    height: 1px;
+    background: var(--cell-line);
+}
+.roadmap-topics li { padding: 17px 20px; font-size: 1.125rem; font-weight: 500; line-height: 1.35; }
 
 /* Rows with thin lines between them */
 .rows { margin-top: var(--space-xl); }
@@ -759,6 +841,10 @@ html:not(.js) .theme-toggle, #menu-icon { display: none; }
 .rows article:last-child { border-bottom: 1px solid var(--color-line); }
 .rows h3 { text-wrap: balance; }
 .rows p, .rows li { color: var(--color-text); }
+.rows.card { padding-inline: clamp(20px, 3vw, 44px); border-radius: 26px; background: var(--cell); }
+.card article { border-color: var(--cell-line); }
+.card article:first-child { border-top: 0; }
+.card article:last-child { border-bottom: 0; }
 
 /* Contact */
 .giant { font-size: var(--text-giant); }
@@ -771,56 +857,58 @@ html:not(.js) .theme-toggle, #menu-icon { display: none; }
     padding-top: var(--space-xl);
     border-top: 1px solid var(--color-line);
 }
-.contact-grid .lead { font-size: var(--text-title); font-weight: 300; line-height: 1.3; letter-spacing: -0.012em; max-width: 22em; }
-.ways { margin-top: var(--space-lg); border-top: 1px solid var(--color-line); }
+.contact-grid .lead { font-size: var(--text-title); font-weight: 400; line-height: 1.3; letter-spacing: -0.012em; max-width: 22em; }
+.ways { margin-top: var(--space-lg); }
+.ways li + li::before { left: 66px; }
 .ways a {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    min-height: 60px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--color-line);
-    font-size: var(--text-lead);
+    gap: 14px;
+    min-height: 62px;
+    padding: 10px 20px;
+    font-size: 1.0625rem;
+    font-weight: 500;
     overflow-wrap: anywhere;
     text-decoration: none;
-    transition: padding 0.5s var(--ease-out), background-color 0.3s;
+    transition: background-color 0.3s;
 }
-.ways .icon { color: var(--color-muted); transition: color 0.3s, translate 0.5s var(--ease-out); }
+.ways a > .icon { margin-left: auto; color: var(--color-muted); transition: color 0.3s, translate 0.5s var(--ease-out); }
+.tile {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--color-ink);
+    color: var(--cell);
+}
+.tile .icon { width: 19px; height: 19px; }
 @media (hover: hover) {
-    .ways a:hover { padding-inline: 16px; background: rgb(128 128 128 / 0.1); }
-    .ways a:hover .icon { color: var(--color-ink); translate: 2px -2px; }
+    .ways a:hover { background-color: var(--fill); }
+    .ways a:hover > .icon { color: var(--color-ink); translate: 2px -2px; }
 }
-form { display: grid; align-content: start; gap: var(--space-lg); }
-.field label { display: block; color: var(--color-muted); font-size: var(--text-small); transition: color 0.2s; }
+form { display: grid; align-content: start; gap: 20px; }
+form .button { justify-self: start; }
+.field label { display: block; margin: 0 0 8px 4px; color: var(--color-muted); font-size: var(--text-small); font-weight: 500; transition: color 0.2s; }
 .field:focus-within label { color: var(--color-ink); }
 input, textarea {
     display: block;
     width: 100%;
     min-height: 52px;
-    padding: 8px 0 14px;
+    padding: 13px 18px;
     border: 0;
-    border-bottom: 1px solid var(--color-muted);
-    border-radius: 0;
-    background: transparent;
+    border-radius: 16px;
+    background: var(--fill);
     color: var(--color-ink);
-    font-size: var(--text-lead);
+    font-size: 1.0625rem;
     resize: vertical;
 }
-:is(input, textarea):focus-visible { outline: none; border-bottom-color: var(--color-ink); box-shadow: 0 1px 0 var(--color-ink); }
-:is(input, textarea):user-invalid { border-bottom-color: var(--color-error); }
-.button {
-    justify-self: start;
-    min-height: 56px;
-    padding: 0 30px;
-    border: 1px solid var(--color-ink);
-    border-radius: 99px;
-    background: var(--color-ink);
-    color: var(--color-paper);
-    font-weight: 500;
-    transition: background-color 0.3s, color 0.3s;
+:is(input, textarea):focus-visible { outline: 3px solid var(--main); outline-offset: 0; }
+:is(input, textarea):user-invalid { box-shadow: inset 0 0 0 2px var(--color-error); }
+@media (prefers-contrast: more) {
+    :is(input, textarea):not(:user-invalid) { box-shadow: inset 0 0 0 1px var(--color-ink); }
 }
-@media (hover: hover) { .button:hover { background: transparent; color: var(--color-ink); } }
 
 footer {
     margin: 0 var(--side) 0 calc(var(--rail) + var(--gutter));
@@ -832,10 +920,8 @@ footer {
 
 @media (max-width: 62rem) {
     .roadmap-panel, .contact-grid { grid-template-columns: minmax(0, 1fr); align-items: start; }
-}
-@media (max-width: 40rem) {
-    .roadmap-stages { gap: 0 clamp(14px, 5vw, 22px); }
-    .roadmap-stages button { font-size: clamp(1.1875rem, 5.9vw, 1.75rem); }
+    /* Room for the tab bar */
+    footer { padding-bottom: 118px; }
 }
 @media (max-width: 46rem) {
     .frames, .rows article { grid-template-columns: minmax(0, 1fr); }
@@ -917,7 +1003,7 @@ footer {
 .screen:focus-visible img { transform: none; filter: none; }
 
 @media (max-aspect-ratio: 1/1) {
-    .page-top { align-items: end; padding-top: 68px; }
+    .page-top { align-items: end; padding-top: 68px; padding-bottom: clamp(90px, 12.6svh, 106px); }
     .page-top h1 { font-size: min(25vw, 17svh); }
     .screens::after, .case::after { background: linear-gradient(transparent 26%, rgb(var(--shade) / 0.66) 52%, rgb(var(--shade) / 0.96) 76%); }
     .screens img:first-child { top: 13svh; right: -16vw; width: 104vw; }
@@ -944,7 +1030,7 @@ footer {
 .turned .photo-row > div { order: -1; }
 .photo-row p { color: var(--color-text); }
 .photo-row p + p { margin-top: var(--space-md); }
-.photo-row .text-link { margin-top: var(--space-md); }
+.photo-row .button { margin-top: var(--space-md); }
 .facts {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -958,7 +1044,7 @@ footer {
 /* ---------- One project ---------- */
 
 .chapter.rows { margin-top: 0; }
-.rows h2 { font: 300 var(--text-title)/1.2 var(--font-body); letter-spacing: -0.012em; text-transform: none; }
+.rows h2 { font: 500 var(--text-title)/1.2 var(--font-body); letter-spacing: -0.012em; text-transform: none; }
 .features li { padding: 14px 0; border-bottom: 1px solid var(--color-line); }
 .features li:first-child { padding-top: 0; }
 .features strong { color: var(--color-ink); font-weight: 600; }
@@ -974,7 +1060,7 @@ footer {
 }
 .next .label { display: block; margin-bottom: var(--space-lg); }
 .next .giant { position: relative; z-index: 1; display: block; }
-.next .photo { position: absolute; top: 0; right: 0; bottom: 0; width: 56%; background: none; }
+.next .photo { position: absolute; top: 0; right: 0; bottom: 0; width: 56%; border-radius: 0; background: none; }
 .next .photo::after { border: 0; background: linear-gradient(90deg, var(--color-paper-2) 4%, color-mix(in srgb, var(--color-paper-2) 84%, transparent) 40%, color-mix(in srgb, var(--color-paper-2) 38%, transparent)); }
 .next .photo img { height: 100%; object-fit: cover; object-position: 50% 12%; }
 
@@ -1006,10 +1092,6 @@ footer {
     margin: 0 auto var(--space-lg);
 }
 .cv-tools p { color: var(--color-text); font-size: var(--text-lead); line-height: 1.3; }
-.cv-tools .links { gap: 12px; }
-a.button { display: inline-flex; align-items: center; text-decoration: none; }
-.button.line { background: transparent; color: var(--color-ink); }
-@media (hover: hover) { .button.line:hover { background: var(--color-ink); color: var(--color-paper); } }
 .cv {
     max-width: 60rem;
     margin: 0 auto;
